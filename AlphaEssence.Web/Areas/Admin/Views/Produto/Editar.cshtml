@@ -1,0 +1,242 @@
+@model AlphaEssence.Web.Models.ProdutoCrudVm
+@{
+    ViewData["Title"] = "Editar Produto";
+}
+<div class="container py-4">
+    <h2 class="mb-3">Editar Produto</h2>
+    <p class="text-muted">Produto selecionado: #@Model.Id</p>
+
+    <div class="card">
+        <div class="card-body">
+            <form asp-action="Editar" method="post" asp-route-id="@Model.Id" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="row g-3">
+                    <div class="col-12 col-lg-6">
+                        <label class="form-label">Nome</label>
+                        <input asp-for="Nome" type="text" class="form-control" />
+                        <span asp-validation-for="Nome" class="text-danger"></span>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <label class="form-label">Categoria</label>
+                        <select asp-for="Categoria" asp-items="Model.ListaCategorias" class="form-select">
+                            <option value="">Selecione...</option>
+                        </select>
+                        <span asp-validation-for="Categoria" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Imagens (Upload)</label>
+                        <input asp-for="ImagensUpload" type="file" class="form-control" multiple accept="image/*" />
+                        <small class="text-muted">Adicione novas imagens aqui. As existentes são exibidas abaixo.</small>
+                        <span asp-validation-for="ImagensUpload" class="text-danger"></span>
+                    </div>
+                    
+
+
+                    <input asp-for="TextoParcelas" type="hidden" />
+
+                    <div class="col-12 col-lg-6">
+                        <div class="card border-0 h-100">
+                            <div class="card-body">
+                                <h6 class="card-title mb-3">Precificação</h6>
+                                <div class="row g-3">
+                                    <div class="col-12 col-sm-6">
+                                        <label class="form-label">Preço</label>
+                                        <input asp-for="Preco" type="text" class="form-control" />
+                                        <span asp-validation-for="Preco" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-12 col-sm-6">
+                                        <label class="form-label">Parcelas</label>
+                                        <input id="ParcelasQtd" type="number" min="1" max="12" value="3" class="form-control" />
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Preço Pix</label>
+                                        <input asp-for="PrecoPix" type="text" class="form-control" />
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Custo</label>
+                                        <input asp-for="Custo" type="text" class="form-control" />
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Estoque</label>
+                                        <input asp-for="Estoque" type="number" class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+                        <div class="card border-0 h-100">
+                            <div class="card-body">
+                                <h6 class="card-title mb-3">Detalhes</h6>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label">Descrição</label>
+                                        <textarea asp-for="Descricao" class="form-control" rows="4"></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Benefícios (Separar por vírgula)</label>
+                                        <textarea asp-for="BeneficiosInput" class="form-control" rows="2" placeholder="Ex: Orgânico, Sem Glúten"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ImagemUrl))
+                    {
+                        <div class="col-12">
+                            <label class="form-label">Prévia (Capa)</label>
+                            @{
+                                var capa = Model.ImagemUrl.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
+                            }
+                            @if(!string.IsNullOrEmpty(capa))
+                            {
+                                <img src="@capa" alt="Prévia da imagem" class="img-fluid rounded border d-block" style="max-height: 200px;" loading="lazy" />
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="mt-3 d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-primary">Salvar alterações</button>
+                    <a asp-action="Gerenciar" class="btn btn-outline-secondary">Voltar</a>
+                </div>
+            </form>
+            
+            @if (Model.ImagensExistentes != null && Model.ImagensExistentes.Any())
+            {
+                <hr class="my-4"/>
+                <div class="col-12">
+                    <label class="form-label fw-bold">Gerenciar Imagens Salvas</label>
+                    <div class="d-flex flex-wrap gap-2">
+                    @foreach(var img in Model.ImagensExistentes)
+                    {
+                        <div class="position-relative border p-1 rounded text-center">
+                            <img src="/ProdutoImagem/GetImagem/@img.Id" class="img-thumbnail d-block mb-1" style="height: 100px; width: 100px; object-fit: cover;" />
+                            <form asp-action="RemoverImagem" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@img.Id" />
+                                <input type="hidden" name="produtoId" value="@Model.Id" />
+                                <button type="submit" class="btn btn-sm btn-danger w-100" onclick="return confirm('Remover imagem?');">
+                                    <i class="bi bi-trash"></i> Excluir
+                                </button>
+                            </form>
+                        </div>
+                    }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <script>
+        (function(){
+            // --- Lógica de Parcelas ---
+            function formatMoney(v){
+                if(!isFinite(v)) return '0,00';
+                return Number(v).toFixed(2).replace('.', ',');
+            }
+            const preco = document.querySelector('[name="Preco"]');
+            const parcelas = document.getElementById('ParcelasQtd');
+            const textoParcelas = document.querySelector('[name="TextoParcelas"]');
+
+            function updateParcelas(){
+                const p = parseFloat((preco.value||'').replace(',', '.')) || 0;
+                const q = Math.max(1, Math.min(12, parseInt(parcelas.value||'3',10)||3));
+                const val = q ? (p / q) : 0;
+                textoParcelas.value = `Até ${q}x de R$ ${formatMoney(val)}`;
+            }
+            
+            // --- Máscara de Moeda (Preco / PrecoPix) ---
+            function applyMoneyMask(el) {
+                el.addEventListener('blur', () => {
+                   let v = el.value.trim();
+                   if (!v) return;
+                   if (/^\d+$/.test(v)) {
+                       el.value = v + ",00";
+                   } else if (/^\d+,\d$/.test(v)) {
+                       el.value = v + "0";
+                   }
+                   el.dispatchEvent(new Event('change'));
+                });
+            }
+            if (preco) applyMoneyMask(preco);
+            const precoPix = document.querySelector('[name="PrecoPix"]');
+            if (precoPix) applyMoneyMask(precoPix);
+            const custo = document.querySelector('[name="Custo"]');
+            if (custo) applyMoneyMask(custo);
+
+            ['input','change'].forEach(ev=>{
+                if(preco) preco.addEventListener(ev, updateParcelas);
+                if(parcelas) parcelas.addEventListener(ev, updateParcelas);
+            });
+            updateParcelas();
+
+            // --- Lógica de Imagens Dinâmicas ---
+            const container = document.getElementById('dynamic-images-container');
+            const btnAdd = document.getElementById('btn-add-image');
+            const hiddenInput = document.getElementById('ImagemUrlHidden');
+            const MAX_IMAGES = 5;
+
+            function createInputRow(value = '') {
+                const count = container.querySelectorAll('.image-row').length;
+                if(count >= MAX_IMAGES) return;
+
+                const row = document.createElement('div');
+                row.className = 'image-row input-group';
+                
+                // NOTA: Sem atributo 'name', apenas classe 'url-input'
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'form-control url-input';
+                input.placeholder = count === 0 ? 'URL da Imagem Principal' : 'URL da Imagem Adicional';
+                input.value = value;
+
+                row.appendChild(input);
+
+                if (count > 0) { 
+                    const btnRemove = document.createElement('button');
+                    btnRemove.type = 'button';
+                    btnRemove.className = 'btn btn-outline-danger';
+                    btnRemove.innerHTML = '<i class="bi bi-trash"></i>';
+                    btnRemove.onclick = function() {
+                        container.removeChild(row);
+                        updateBtnState();
+                    };
+                    row.appendChild(btnRemove);
+                }
+
+                container.appendChild(row);
+                updateBtnState();
+            }
+
+            function updateBtnState() {
+                const count = container.querySelectorAll('.image-row').length;
+                if (count >= MAX_IMAGES) {
+                    btnAdd.style.display = 'none';
+                } else {
+                    btnAdd.style.display = 'inline-block';
+                }
+            }
+
+            btnAdd.addEventListener('click', () => createInputRow());
+
+            // Inicializar com dados existentes ou 1 vazio
+            const initialValue = hiddenInput.value || '';
+            const existingUrls = initialValue.split(/\r?\n/).filter(u => u.trim());
+            
+            if (existingUrls.length > 0) {
+                existingUrls.forEach(url => createInputRow(url));
+            } else {
+                createInputRow();
+            }
+
+            // Interceptar submit para concatenar valores
+            document.querySelector('form').addEventListener('submit', function() {
+                const inputs = container.querySelectorAll('.url-input');
+                const values = Array.from(inputs).map(i => i.value.trim()).filter(v => v);
+                hiddenInput.value = values.join('\n');
+            });
+
+        })();
+    </script>
+</div>

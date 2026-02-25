@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Painel do Usuário";
+}
+<div class="container py-4">
+    <h2 class="mb-3">Olá, @User.Identity?.Name</h2>
+    <p class="text-muted">Papel: @User.FindFirst("http://schemas.microsoft.com/ws/2008/06/identity/claims/role")?.Value</p>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Comprar produtos</h5>
+                    <p class="card-text">Explore o catálogo e finalize suas compras.</p>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Ir para Home</a>
+                </div>
+            </div>
+        </div>
+        
+        
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Meu perfil</h5>
+                    <p class="card-text">Editar dados pessoais, senha e endereços.</p>
+                    <a asp-controller="Usuario" asp-action="Perfil" class="btn btn-outline-primary">Editar perfil</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Histórico de pedidos</h5>
+                    <p class="card-text">Revise compras anteriores e notas.</p>
+                    <a asp-controller="Usuario" asp-action="Historico" class="btn btn-outline-primary">Ver histórico</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-controller="Home" asp-action="Logout" class="btn btn-danger">Sair</a>
+    </div>
+</div>

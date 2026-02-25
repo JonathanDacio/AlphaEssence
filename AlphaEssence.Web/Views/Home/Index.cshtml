@@ -1,0 +1,469 @@
+@model IEnumerable<AlphaEssence.Domain.Entities.Produto>
+
+@{
+    ViewData["Title"] = "Alpha Essence - Home";
+}
+
+<!-- ==================== BANNERS ==================== -->
+<div id="carrosselBannerRoxo" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carrosselBannerRoxo" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carrosselBannerRoxo" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carrosselBannerRoxo" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        <button type="button" data-bs-target="#carrosselBannerRoxo" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        <button type="button" data-bs-target="#carrosselBannerRoxo" data-bs-slide-to="4" aria-label="Slide 5"></button>
+        <button type="button" data-bs-target="#carrosselBannerRoxo" data-bs-slide-to="5" aria-label="Slide 6"></button>
+    </div>
+
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <picture>
+                <source media="(max-width: 1024px)" srcset="~/img/BANNER/Banner7.png">
+                <img src="~/img/BANNER/Banner1.png" asp-append-version="true" class="d-block w-100" alt="Banner 1" loading="lazy">
+            </picture>
+        </div>
+        <div class="carousel-item">
+            <picture>
+                <source media="(max-width: 1024px)" srcset="~/img/BANNER/Banner5.png">
+                <img src="~/img/BANNER/Banner2.png" asp-append-version="true" class="d-block w-100" alt="Banner 2" loading="lazy">
+            </picture>
+        </div>
+        <div class="carousel-item">
+            <picture>
+                <source media="(max-width: 1024px)" srcset="~/img/BANNER/Banner6.png">
+                <img src="~/img/BANNER/Banner3.png" asp-append-version="true" class="d-block w-100" alt="Banner 3" loading="lazy">
+            </picture>
+        </div>
+        <div class="carousel-item">
+            <picture>
+                <source media="(max-width: 1024px)" srcset="~/img/BANNER/Banner8.png">
+                <img src="~/img/BANNER/Banner4.png" asp-append-version="true" class="d-block w-100" alt="Banner 4" loading="lazy">
+            </picture>
+        </div>
+        <div class="carousel-item">
+            <picture>
+                <source media="(max-width: 1024px)" srcset="~/img/BANNER/Banner13.png">
+                <img src="~/img/BANNER/Banner12.png" asp-append-version="true" class="d-block w-100" alt="Banner 12" loading="lazy">
+            </picture>
+        </div>
+        <div class="carousel-item">
+            <picture>
+                <source media="(max-width: 1024px)" srcset="~/img/BANNER/Banner15.png">
+                <img src="~/img/BANNER/Banner14.png" asp-append-version="true" class="d-block w-100" alt="Banner 14" loading="lazy">
+            </picture>
+        </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carrosselBannerRoxo" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carrosselBannerRoxo" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Próximo</span>
+    </button>
+</div>
+
+<script>
+(function(){
+  var el=document.getElementById('carrosselBannerRoxo');
+  if(!el) return;
+  var inner=el.querySelector('.carousel-inner');
+  var indicators=el.querySelector('.carousel-indicators');
+  var desktop = @Html.Raw(Json.Serialize(((IEnumerable<AlphaEssence.Domain.Entities.Banner>)ViewBag.Banners ?? new List<AlphaEssence.Domain.Entities.Banner>()).Select(b => !string.IsNullOrEmpty(b.DesktopImageUrl) ? (b.DesktopImageUrl.StartsWith("~") ? Url.Content(b.DesktopImageUrl) : b.DesktopImageUrl) : "")));
+  var mobile = @Html.Raw(Json.Serialize(((IEnumerable<AlphaEssence.Domain.Entities.Banner>)ViewBag.Banners ?? new List<AlphaEssence.Domain.Entities.Banner>()).Select(b => !string.IsNullOrEmpty(b.MobileImageUrl) ? (b.MobileImageUrl.StartsWith("~") ? Url.Content(b.MobileImageUrl) : b.MobileImageUrl) : "")));
+  
+  // Se não há banners no banco, manter o HTML estático com <picture> responsivo
+  if(!desktop.length || !mobile.length || !desktop[0]) return;
+  
+  // Defensive check for track and inner
+  if(!inner) return;
+
+  function isMobile(){
+    var w=window.innerWidth||document.documentElement.clientWidth;
+    return w<=1024;
+  }
+  var state=null;
+  function build(list){
+    if(!list || !list.length) return;
+    inner.innerHTML='';
+    for(var i=0;i<list.length;i++){
+      var item=document.createElement('div');
+      item.className='carousel-item'+(i===0?' active':'');
+      var img=document.createElement('img');
+      img.src=list[i];
+      img.className='d-block w-100';
+      img.alt='Banner '+String(i+1);
+      item.appendChild(img);
+      inner.appendChild(item);
+    }
+    if(indicators){
+      indicators.querySelectorAll('button').forEach(function(btn){ btn.classList.remove('active'); btn.removeAttribute('aria-current'); });
+      var first=indicators.querySelector('button[data-bs-slide-to="0"]');
+      if(first){ first.classList.add('active'); first.setAttribute('aria-current','true'); }
+    }
+  }
+  function apply(){
+    var mobileMode=isMobile();
+    var next=mobileMode?'mobile':'desktop';
+    if(state===next) return;
+    state=next;
+    build(mobileMode?mobile:desktop);
+    
+    // Improved mobile width logic - avoid 100vw to prevent scrollbars if body has padding/overflow
+    if(mobileMode){
+      el.style.width='100%';
+      el.style.marginLeft='0';
+      el.style.marginRight='0';
+      el.classList.add('mobile-carousel-fix');
+    } else {
+      el.style.width='';
+      el.style.marginLeft='';
+      el.style.marginRight='';
+      el.classList.remove('mobile-carousel-fix');
+    }
+  }
+  apply();
+  var tid;
+  window.addEventListener('resize',function(){ clearTimeout(tid); tid=setTimeout(apply,150); });
+  window.addEventListener('orientationchange',function(){ clearTimeout(tid); tid=setTimeout(apply,150); });
+})();
+</script>
+
+<!-- ==================== BANNERS PROMOCIONAIS (9, 10, 11) ==================== -->
+<style>
+    .promo-banners-row {
+        display: flex;
+        gap: 15px;
+        padding: 30px 0;
+    }
+    .promo-banners-row .promo-banner-item {
+        flex: 1;
+        overflow: hidden;
+        border-radius: 0;
+        display: block;
+        line-height: 0;
+        transition: opacity 0.3s ease;
+    }
+    .promo-banners-row .promo-banner-item:hover {
+        opacity: 0.88;
+    }
+    .promo-banners-row .promo-banner-item img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+    }
+    @@media (max-width: 768px) {
+        .promo-banners-row {
+            flex-direction: column;
+            gap: 10px;
+            padding: 16px 0;
+        }
+    }
+</style>
+
+<div class="container-fluid px-2">
+    <div class="promo-banners-row">
+        <a asp-controller="Produto" asp-action="Categoria" asp-route-categoria="WHEY PROTEIN" class="promo-banner-item">
+            <img src="~/img/BANNER/Banner9.png" asp-append-version="true" alt="Whey Protein" loading="lazy">
+        </a>
+        <a asp-controller="Produto" asp-action="Categoria" asp-route-categoria="CREATINA" class="promo-banner-item">
+            <img src="~/img/BANNER/Banner10.png" asp-append-version="true" alt="Creatina" loading="lazy">
+        </a>
+        <a asp-controller="Produto" asp-action="Categoria" asp-route-categoria="PRÉ-TREINO" class="promo-banner-item">
+            <img src="~/img/BANNER/Banner11.png" asp-append-version="true" alt="Pré-Treino" loading="lazy">
+        </a>
+    </div>
+</div>
+
+<!-- ==================== CATEGORIAS (CARROSSEL) ==================== -->
+<style>
+    .cat-carousel-wrapper { position: relative; }
+    .cat-carousel-track {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+        padding: 10px 0 20px;
+    }
+    .cat-carousel-track::-webkit-scrollbar { display: none; }
+    .cat-carousel-item {
+        flex: 0 0 130px;
+        scroll-snap-align: start;
+        text-align: center;
+    }
+    .cat-carousel-item a { text-decoration: none; }
+    .cat-carousel-item .cat-img-wrap {
+        width: 120px; height: 120px;
+        margin: 0 auto;
+        border-radius: 50%;
+        border: 3px solid #7c3aed;
+        overflow: hidden;
+        display: flex; align-items: center; justify-content: center;
+        background: #1a1a2e;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .cat-carousel-item:hover .cat-img-wrap {
+        transform: scale(1.08);
+        box-shadow: 0 0 20px rgba(124,58,237,0.5);
+    }
+    .cat-carousel-item .cat-img-wrap img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+    }
+    .cat-carousel-item .cat-label {
+        margin-top: 10px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: #ccc;
+        text-transform: uppercase;
+    }
+    .cat-arrow {
+        position: absolute; top: 50%; transform: translateY(-60%);
+        width: 40px; height: 40px;
+        border-radius: 50%;
+        background: rgba(124,58,237,0.7);
+        color: #fff; border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+        z-index: 2;
+        display: flex; align-items: center; justify-content: center;
+        transition: background 0.2s;
+        backdrop-filter: blur(4px);
+    }
+    .cat-arrow:hover { background: rgba(124,58,237,1); }
+    .cat-arrow-left { left: -8px; }
+    .cat-arrow-right { right: -8px; }
+    @@media (max-width: 576px) {
+        .cat-carousel-item { flex: 0 0 100px; }
+        .cat-carousel-item .cat-img-wrap { width: 90px; height: 90px; }
+        .cat-carousel-track { gap: 16px; }
+        .cat-arrow { width: 32px; height: 32px; font-size: 1rem; }
+    }
+</style>
+
+<div class="container">
+    <h2 class="mb-4 mt-4 text-center">Compre por categoria</h2>
+    @{
+        var dbCategorias = (IEnumerable<AlphaEssence.Domain.Entities.Categoria>)ViewBag.Categorias 
+            ?? new List<AlphaEssence.Domain.Entities.Categoria>();
+
+        string GetCatImage(AlphaEssence.Domain.Entities.Categoria cat)
+        {
+            if (!string.IsNullOrWhiteSpace(cat.Imagem))
+            {
+                if (cat.Imagem.StartsWith("/") || cat.Imagem.StartsWith("http"))
+                    return cat.Imagem;
+                if (cat.Imagem.StartsWith("data:"))
+                    return cat.Imagem;
+                if (cat.Imagem.Length > 200)
+                    return $"data:image/png;base64,{cat.Imagem}";
+            }
+            var nome = cat.Nome.ToUpperInvariant().Replace("-", " ").Trim();
+            if (nome.Contains("CREATINA")) return Url.Content("~/img/CATEGORIA/Creatina2.png");
+            if (nome.Contains("WHEY")) return Url.Content("~/img/CATEGORIA/Whey Protein2.png");
+            if (nome.Contains("TERMOGEN")) return Url.Content("~/img/CATEGORIA/Termogenico.png");
+            if (nome.Contains("PRE TREINO") || nome.Contains("PRÉ")) return Url.Content("~/img/CATEGORIA/pre-treino.png");
+            if (nome.Contains("HIPERCAL")) return Url.Content("~/img/CATEGORIA/Hipercalóricos.png");
+            if (nome.Contains("BARRA")) return Url.Content("~/img/CATEGORIA/Barras Proteicas.png");
+            return Url.Content("~/img/1-LOGO/LOGO1.png");
+        }
+    }
+
+    <div class="cat-carousel-wrapper">
+        <button class="cat-arrow cat-arrow-left" id="catArrowLeft" aria-label="Anterior">&#10094;</button>
+        <div class="cat-carousel-track" id="catCarouselTrack">
+            @foreach (var cat in dbCategorias)
+            {
+                <div class="cat-carousel-item">
+                    <a asp-controller="Produto" asp-action="Categoria" asp-route-categoria="@cat.Nome">
+                        <div class="cat-img-wrap">
+                            <img src="@GetCatImage(cat)" alt="@cat.Nome" loading="lazy">
+                        </div>
+                        <div class="cat-label">@cat.Nome.ToUpperInvariant()</div>
+                    </a>
+                </div>
+            }
+        </div>
+        <button class="cat-arrow cat-arrow-right" id="catArrowRight" aria-label="Próximo">&#10095;</button>
+    </div>
+</div>
+
+<script>
+(function(){
+    var track = document.getElementById('catCarouselTrack');
+    var left = document.getElementById('catArrowLeft');
+    var right = document.getElementById('catArrowRight');
+    if(!track) return;
+    var step = 300;
+    left.addEventListener('click', function(){ track.scrollBy({left:-step, behavior:'smooth'}); });
+    right.addEventListener('click', function(){ track.scrollBy({left:step, behavior:'smooth'}); });
+    function checkArrows(){
+        left.style.display = track.scrollLeft > 10 ? 'flex' : 'none';
+        right.style.display = (track.scrollLeft + track.clientWidth) < (track.scrollWidth - 10) ? 'flex' : 'none';
+    }
+    track.addEventListener('scroll', checkArrows);
+    window.addEventListener('resize', checkArrows);
+    setTimeout(checkArrows, 100);
+})();
+</script>
+
+<!-- ==================== LANÇAMENTOS ==================== -->
+<div class="container my-5">
+    <h2 class="mb-4 text-center">Lançamentos</h2>
+
+    <div id="carouselProducts" class="carousel slide" data-bs-ride="carousel" data-bs-wrap="true">
+        @{ 
+            var produtos = Model.Take(8).ToList();
+            var ua = Context.Request.Headers["User-Agent"].ToString();
+            bool isMobile = ua.Contains("Mobile", System.StringComparison.OrdinalIgnoreCase)
+                           || ua.Contains("Android", System.StringComparison.OrdinalIgnoreCase)
+                           || ua.Contains("iPhone", System.StringComparison.OrdinalIgnoreCase)
+                           || ua.Contains("iPad", System.StringComparison.OrdinalIgnoreCase);
+            int cardsPorSlide = isMobile ? 2 : 4;
+            int slidesCount = (int)System.Math.Ceiling((double)produtos.Count / cardsPorSlide);
+        }
+        <div class="carousel-inner">
+            @{
+
+                for (int i = 0; i < produtos.Count; i += cardsPorSlide)
+                {
+                    var slideProdutos = produtos.Skip(i).Take(cardsPorSlide);
+                    var activeClass = (i == 0) ? "active" : "";
+
+                    <div class="carousel-item @activeClass">
+                        <div class="cards-row d-flex justify-content-center flex-wrap gap-3">
+
+                            @foreach (var produto in slideProdutos)
+                            {
+                                <div class="card product-card-light shadow-sm" style="width: 280px;">
+
+                                    @{
+                                        var mainImg = "/img/placeholder.png";
+                                        if (produto.ImagensDb != null && produto.ImagensDb.Any())
+                                        {
+                                            mainImg = Url.Content($"/ProdutoImagem/GetImagem/{produto.ImagensDb.First().Id}");
+                                        }
+                                        else if (!string.IsNullOrWhiteSpace(produto.ImagemUrl))
+                                        {
+                                            var rawPath = produto.ImagemUrl.Split(new[] { '\r', '\n', '|' }, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "";
+                                            if (rawPath.StartsWith("data:")) {
+                                                mainImg = rawPath;
+                                            } else if (rawPath.StartsWith("http")) {
+                                                mainImg = rawPath;
+                                            } else {
+                                                mainImg = rawPath.StartsWith("~") ? Url.Content(rawPath) : (rawPath.StartsWith("/") ? Url.Content("~" + rawPath) : Url.Content("~/img/" + rawPath));
+                                            }
+                                        }
+                                    }
+                                    <img src="@mainImg" class="card-img-top" alt="@produto.Nome" style="height: 250px; object-fit: contain; background-color: #fff; padding: 12px;" loading="lazy">
+
+                                    <div class="card-body text-center d-flex flex-column">
+                                        @{
+                                            var categoria = !string.IsNullOrWhiteSpace(produto.Categoria) ? produto.Categoria : "Produto";
+                                        }
+                                        <h5 class="product-title mb-1">@produto.Nome</h5>
+                                        <a asp-controller="Produto" asp-action="Categoria" asp-route-categoria="@categoria" class="badge bg-secondary text-decoration-none mb-2 align-self-center">@categoria</a>
+
+                                        <div class="product-rating mb-2">
+                                            @for (int j = 0; j < 5; j++)
+                                            {
+                                                if (j < produto.Avaliacao)
+                                                {
+                                                    <i class="fas fa-star text-warning"></i>
+                                                }
+                                                else
+                                                {
+                                                    <i class="far fa-star text-muted"></i>
+                                                }
+                                            }
+                                        </div>
+
+                                        <div class="product-price mb-3">
+                                            <span class="price-original text-decoration-line-through">R$ @produto.Preco.ToString("F2")</span><br />
+                                            <small class="installments">@produto.TextoParcelas</small><br />
+                                            <strong class="price-pix">R$ @produto.PrecoPix.ToString("F2")</strong><br />
+                                            <small class="price-pix-label">à vista no PIX</small>
+                                        </div>
+
+                                        <a asp-controller="Produto" asp-action="Detalhes" asp-route-id="@produto.Id" class="btn-product-green mt-auto d-block">VER PRODUTO</a>
+                                    </div>  
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+        <div class="carousel-indicators">
+            @for (int idx = 0; idx < slidesCount; idx++)
+            {
+                var active = idx == 0 ? "active" : "";
+                var current = idx == 0 ? "true" : "false";
+                <button type="button" data-bs-target="#carouselProducts" data-bs-slide-to="@idx" class="@active" aria-current="@current" aria-label="Slide @(idx+1)"></button>
+            }
+        </div>
+        <script>
+        (function(){
+          var el=document.getElementById('carouselProducts');
+          if(!el) return;
+          var inner=el.querySelector('.carousel-inner');
+          var indicators=el.querySelector('.carousel-indicators');
+          var allCards=Array.from(inner.querySelectorAll('.product-card-light'));
+          function size(){
+            var w=window.innerWidth||document.documentElement.clientWidth;
+            if(w<=425) return 1;
+            if(w<=992) return 2;
+            return 4;
+          }
+          function rebuild(){
+            var chunk=size();
+            var items=[];
+            for(var i=0;i<allCards.length;i+=chunk){
+              var wrap=document.createElement('div');
+              wrap.className='carousel-item'+(i===0?' active':'');
+              var row=document.createElement('div');
+              row.className='cards-row d-flex justify-content-center flex-wrap gap-3';
+              for(var j=i;j<Math.min(i+chunk,allCards.length);j++){
+                row.appendChild(allCards[j]);
+              }
+              wrap.appendChild(row);
+              items.push(wrap);
+            }
+            inner.innerHTML='';
+            items.forEach(function(it){ inner.appendChild(it); });
+            indicators.innerHTML='';
+            for(var k=0;k<items.length;k++){
+              var btn=document.createElement('button');
+              btn.type='button';
+              btn.setAttribute('data-bs-target','#carouselProducts');
+              btn.setAttribute('data-bs-slide-to',String(k));
+              btn.className=(k===0?'active':'');
+              btn.setAttribute('aria-label','Slide '+(k+1));
+              if(k===0) btn.setAttribute('aria-current','true');
+              indicators.appendChild(btn);
+            }
+          }
+          rebuild();
+          var tid;
+          window.addEventListener('resize',function(){ clearTimeout(tid); tid=setTimeout(rebuild,150); });
+          window.addEventListener('orientationchange',function(){ clearTimeout(tid); tid=setTimeout(rebuild,150); });
+        })();
+        </script>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselProducts" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselProducts" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Próximo</span>
+        </button>
+    </div>
+</div>

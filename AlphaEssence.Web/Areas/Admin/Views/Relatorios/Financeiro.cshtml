@@ -1,0 +1,207 @@
+@model AlphaEssence.Web.Models.RelatorioFinanceiroVm
+@{
+    ViewData["Title"] = "Relatório Financeiro";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Relatório Financeiro</h2>
+            <p class="text-muted">Análise de lucro e desempenho.</p>
+        </div>
+        <a asp-controller="Painel" asp-action="Admin" class="btn btn-outline-secondary">Voltar ao Painel</a>
+    </div>
+
+    <!-- Filtros de Período -->
+    <div class="card mb-4">
+        <div class="card-body d-flex justify-content-between align-items-center">
+            <div class="btn-group" role="group">
+                <a asp-action="Financeiro" asp-route-periodo="Dia" class="btn @(Model.Periodo == "Dia" ? "btn-primary" : "btn-outline-primary")">Hoje</a>
+                <a asp-action="Financeiro" asp-route-periodo="Mes" class="btn @(Model.Periodo == "Mes" ? "btn-primary" : "btn-outline-primary")">Este Mês</a>
+                <a asp-action="Financeiro" asp-route-periodo="Ano" class="btn @(Model.Periodo == "Ano" ? "btn-primary" : "btn-outline-primary")">Este Ano</a>
+            </div>
+            <div class="text-end">
+                <h5 class="mb-0 text-success">Lucro no Período</h5>
+                <h3 class="fw-bold mb-0">R$ @Model.TotalLucroPeriodo.ToString("N2")</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gráficos lado a lado -->
+    <div class="row g-4">
+        <!-- Gráfico de Vendas e Custo -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Vendas e Custo</h5>
+                    <canvas id="vendasCustoChart" style="max-height: 400px;"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráfico de Lucro Líquido -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Lucro Líquido</h5>
+                    <canvas id="lucroChart" style="max-height: 400px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const labels = @Json.Serialize(Model.Labels);
+        const dataLucro = @Json.Serialize(Model.DadosLucro);
+        const dataVendas = @Json.Serialize(Model.DadosVendas);
+        const dataCusto = @Json.Serialize(Model.DadosCusto);
+
+        // Gráfico 1: Vendas e Custo (Barras)
+        const ctxVendasCusto = document.getElementById('vendasCustoChart').getContext('2d');
+        new Chart(ctxVendasCusto, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Vendas (R$)',
+                        data: dataVendas,
+                        backgroundColor: 'rgba(138, 43, 226, 0.8)',
+                        borderColor: 'rgba(138, 43, 226, 1)',
+                        borderWidth: 2,
+                        maxBarThickness: 60
+                    },
+                    {
+                        label: 'Custo (R$)',
+                        data: dataCusto,
+                        backgroundColor: 'rgba(75, 192, 192, 0.8)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 2,
+                        maxBarThickness: 60
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                onClick: (event, elements) => {
+                    if (elements.length > 0) {
+                        const index = elements[0].index;
+                        const label = labels[index];
+                        const periodo = '@Model.Periodo';
+                        const url = `/painel/relatorios/detalhe-periodo?periodo=${periodo}&label=${encodeURIComponent(label)}`;
+                        window.open(url, '_blank');
+                    }
+                },
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                scales: {
+                    x: {
+                        categoryPercentage: 0.85,
+                        barPercentage: 0.95
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return 'R$ ' + value.toFixed(2);
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(context.parsed.y);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Gráfico 2: Lucro Líquido (Linha Roxa)
+        const ctxLucro = document.getElementById('lucroChart').getContext('2d');
+        new Chart(ctxLucro, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Lucro Líquido (R$)',
+                        data: dataLucro,
+                        borderColor: 'rgba(138, 43, 226, 1)',
+                        backgroundColor: 'rgba(138, 43, 226, 0.2)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: 'rgba(138, 43, 226, 1)',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                onClick: (event, elements) => {
+                    if (elements.length > 0) {
+                        const index = elements[0].index;
+                        const label = labels[index];
+                        const periodo = '@Model.Periodo';
+                        const url = `/painel/relatorios/detalhe-periodo?periodo=${periodo}&label=${encodeURIComponent(label)}`;
+                        window.open(url, '_blank');
+                    }
+                },
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return 'R$ ' + value.toFixed(2);
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(context.parsed.y);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+

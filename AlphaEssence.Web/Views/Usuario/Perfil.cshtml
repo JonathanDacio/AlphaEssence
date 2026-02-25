@@ -1,0 +1,90 @@
+﻿@model AlphaEssence.Infrastructure.Entities.AppUser
+@{
+    ViewData["Title"] = "Meu perfil";
+}
+<div class="container py-4">
+    <h2 class="mb-3">Meu perfil</h2>
+    @if (TempData["Ok"] != null) {<div class="alert alert-success">@TempData["Ok"]</div>}
+    <form asp-action="Perfil" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input asp-for="Nome" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input asp-for="Email" class="form-control" />
+            <div class="form-text">Usado para login e contato.</div>
+        </div>
+        
+        <h5 class="mt-4 mb-3">EndereÃ§o</h5>
+        <div class="row g-3 mb-3">
+             <div class="col-md-3">
+                <label class="form-label">CEP</label>
+                <input asp-for="Cep" class="form-control" placeholder="00000-000" />
+            </div>
+            <div class="col-md-9">
+                <label class="form-label">EndereÃ§o Completo</label>
+                <input asp-for="Endereco" class="form-control" placeholder="Rua, nÃºmero, bairro..." />
+            </div>
+            <div class="col-md-8">
+                <label class="form-label">Cidade</label>
+                <input asp-for="Cidade" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Estado</label>
+                <input asp-for="Estado" class="form-control" maxlength="2" placeholder="UF" />
+            </div>
+        </div>
+
+ <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        function limpar(a){ return (a||'').replace(/[^0-9]/g,''); }
+        const cepInput = document.getElementById('Cep');
+        const endInput = document.getElementById('Endereco');
+        const cidInput = document.getElementById('Cidade');
+        const ufInput = document.getElementById('Estado');
+
+        function buscaCep() {
+            const cep = limpar(cepInput?.value || '');
+            if (cep.length !== 8) return;
+            
+            if(endInput) endInput.placeholder = "Buscando...";
+
+            fetch('https://viacep.com.br/ws/' + cep + '/json/')
+                .then(r => r.json())
+                .then(d => {
+                    if (d && !d.erro) {
+                        if (endInput && !endInput.value) { endInput.value = (d.logradouro || ''); }
+                        if (cidInput) cidInput.value = (d.localidade || '');
+                        if (ufInput) ufInput.value = (d.uf || '').toUpperCase();
+                        if (endInput) endInput.placeholder = "";
+                    }
+                })
+                .catch(() => {});
+        }
+
+        if (cepInput) {
+            cepInput.addEventListener('blur', buscaCep);
+            cepInput.addEventListener('input', function() {
+                if (limpar(cepInput.value).length === 8) buscaCep();
+            });
+        }
+    });
+</script>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        @if (User.IsInRole("Administrador"))
+        {
+            <a asp-controller="Painel" asp-action="Admin" class="btn btn-secondary">Cancelar</a>
+        }
+        else if (User.IsInRole("Gerente"))
+        {
+            <a asp-controller="Painel" asp-action="Gerente" class="btn btn-secondary">Cancelar</a>
+        }
+        else
+        {
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        }
+    </form>
+</div>
+

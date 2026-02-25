@@ -1,0 +1,124 @@
+@model AlphaEssence.Web.Models.PagamentoViewModel
+@{
+    ViewData["Title"] = "Pagamento";
+}
+<div class="container my-4">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Endereço de entrega</h5>
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">Verifique os campos obrigatórios.</div>
+                    }
+                    <form asp-action="Pagamento" method="post">
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label">Endereço</label>
+                                <input asp-for="Endereco" class="form-control" required />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Número</label>
+                                <input asp-for="Numero" class="form-control" required />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">CEP</label>
+                                <input asp-for="Cep" class="form-control" placeholder="00000-000" required />
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label">Cidade</label>
+                                <input asp-for="Cidade" class="form-control" required />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Estado</label>
+                                <input asp-for="Estado" class="form-control text-uppercase" maxlength="2" required />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Método</label>
+                                <select asp-for="Metodo" class="form-select">
+                                    <option>Pix</option>
+                                    <option>Cartao</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-brand">Validar e Pagar</button>
+                            @Html.AntiForgeryToken()
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="mb-3">Resumo</h6>
+                    <div class="d-flex justify-content-between">
+                        <span>Subtotal</span>
+                        <strong>R$ @Model.Carrinho.Subtotal.ToString("F2")</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Frete</span>
+                        <strong>R$ @Model.Carrinho.Frete.ToString("F2")</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Desconto</span>
+                        <strong>R$ @Model.Carrinho.Desconto.ToString("F2")</strong>
+                    </div>
+                    <hr />
+                    <div class="d-flex justify-content-between">
+                        <span>Total</span>
+                        <strong>R$ @Model.Carrinho.Total.ToString("F2")</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        function limpar(a){ return (a||'').replace(/[^0-9]/g,''); }
+        const cepInput = document.getElementById('Cep');
+        const endInput = document.getElementById('Endereco');
+        const cidInput = document.getElementById('Cidade');
+        const ufInput = document.getElementById('Estado');
+
+        function buscaCep() {
+            const cep = limpar(cepInput?.value || '');
+            if (cep.length !== 8) return;
+            
+            // Visual feedback (opcional)
+            if(endInput) endInput.placeholder = "Buscando...";
+
+            fetch('https://viacep.com.br/ws/' + cep + '/json/')
+                .then(r => r.json())
+                .then(d => {
+                    if (d && !d.erro) {
+                        if (endInput) { endInput.value = (d.logradouro || ''); endInput.placeholder = ""; }
+                        if (cidInput) cidInput.value = (d.localidade || '');
+                        if (ufInput) ufInput.value = (d.uf || '').toUpperCase();
+                    } else {
+                         if(endInput) endInput.placeholder = "CEP não encontrado";
+                    }
+                })
+                .catch(() => {
+                    if(endInput) endInput.placeholder = "Erro ao buscar";
+                });
+        }
+
+        if (cepInput) {
+            cepInput.addEventListener('blur', buscaCep);
+            cepInput.addEventListener('input', function() {
+                const v = limpar(cepInput.value);
+                if (v.length === 8) buscaCep();
+            });
+
+            // Tenta buscar imediatamente se já vier preenchido
+            if (limpar(cepInput.value).length === 8) {
+                buscaCep();
+            }
+        }
+    });
+</script>

@@ -1,0 +1,173 @@
+/* Base */
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+}
+
+.login-page {
+    background: linear-gradient(135deg, #1a1129 0%, #3b1f68 60%, #6f42c1 100%);
+}
+
+/* Tema Claro - Fundo Branco */
+[data-bs-theme="light"] body {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+}
+
+/* Logo */
+.login-logo {
+    width: 180px;
+    margin-bottom: 30px;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+}
+
+.login-logo:hover {
+    transform: scale(1.05);
+}
+
+/* Card */
+.login-card {
+    max-width: 400px;
+    width: 90%;
+    padding: 30px;
+    border-radius: 16px;
+    transition: background-color 0.3s, box-shadow 0.3s, color 0.3s;
+}
+
+/* Tema Escuro */
+[data-bs-theme="dark"] .login-card {
+    background: #1e1e1e;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+/* Tema Claro - Card Branco */
+[data-bs-theme="light"] .login-card {
+    background: #ffffff !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e9ecef;
+    color: #212529 !important;
+}
+
+.auth-tabs { gap: 8px; }
+.auth-tab { flex: 1; padding: 10px 12px; border-radius: 8px; border: 1px solid #4b2b84; background: #2a2140; color: #cfc8ff; font-weight: 600; }
+.auth-tab.active { background: #8b5cf6; color: #fff; border-color: #8b5cf6; }
+.auth-form { transition: opacity .25s ease, transform .25s ease; }
+.hidden { opacity: 0; transform: translateY(-6px); display: none; }
+.input-group-text { background: #2a2140; border: 1px solid #4b2b84; color: #cfc8ff; }
+.email-status { font-size: .9rem; min-height: 20px; }
+.email-status .ok { color: #06d6a0; }
+.email-status .bad { color: #ff4d6d; }
+.strength-bar { height: 8px; border-radius: 6px; background: #2a2140; overflow: hidden; }
+.strength-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff4d6d, #ffd166, #06d6a0); transition: width .25s ease; }
+.spinner-overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.45); z-index: 9999; }
+
+.login-card h2 {
+    margin-bottom: 20px;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--bs-body-color);
+}
+
+/* Tema Claro - Título Preto */
+[data-bs-theme="light"] .login-card h2 {
+    color: #212529 !important;
+}
+
+/* Formulário */
+.form-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: var(--bs-body-color);
+}
+
+/* Tema Claro - Labels */
+[data-bs-theme="light"] .form-label {
+    color: #495057 !important;
+}
+
+/* Inputs */
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    transition: border 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Tema Escuro - Inputs */
+[data-bs-theme="dark"] .form-control {
+    background-color: #2a2a2a;
+    color: #fff;
+    border: 1px solid transparent;
+}
+
+/* Tema Claro - Inputs Brancos */
+[data-bs-theme="light"] .form-control {
+    background-color: #ffffff !important;
+    color: #495057 !important;
+    border: 1px solid #ced4da !important;
+}
+
+.form-control:focus {
+    outline: none;
+}
+
+[data-bs-theme="dark"] .form-control:focus {
+    background-color: #333;
+    border: 1px solid #8b5cf6;
+}
+
+[data-bs-theme="light"] .form-control:focus {
+    background-color: #ffffff !important;
+    border: 1px solid #8b5cf6 !important;
+    box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.25) !important;
+}
+
+/* Botão */
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    background-color: #8b5cf6;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #9d4edd;
+    transform: scale(1.03);
+}
+
+/* Rodapé */
+.footer-container {
+    margin-top: 40px;
+    font-size: 14px;
+    color: var(--bs-secondary-color, #6c757d);
+}
+
+/* Tema Claro - Rodapé */
+[data-bs-theme="light"] .footer-container {
+    color: #6c757d !important;
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .login-card {
+        width: 90%;
+        padding: 25px;
+    }
+}

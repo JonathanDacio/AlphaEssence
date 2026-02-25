@@ -1,0 +1,376 @@
+﻿@using AlphaEssence.Web.Extensions
+@using Microsoft.AspNetCore.Authorization
+@inject IHttpContextAccessor HttpContextAccessor
+@inject Microsoft.AspNetCore.Identity.UserManager<AlphaEssence.Infrastructure.Entities.AppUser> UserManager
+@inject Microsoft.AspNetCore.Authorization.IAuthorizationService AuthorizationService
+@{
+    var cart = HttpContextAccessor?.HttpContext?.Session?.GetObject<AlphaEssence.Web.Models.CarrinhoViewModel>("CART");
+    var initialCount = cart?.Itens?.Sum(i => i.Quantidade) ?? 0;
+    var themeCookie = HttpContextAccessor?.HttpContext?.Request?.Cookies?["theme"];
+    var initialTheme = string.IsNullOrWhiteSpace(themeCookie) ? "dark" : themeCookie;
+    
+    // Detectar se estÃ¡ em pÃ¡gina do painel
+    var currentPath = HttpContextAccessor?.HttpContext?.Request?.Path.Value ?? "";
+    var isPainelPage = currentPath.StartsWith("/painel", StringComparison.OrdinalIgnoreCase) || 
+                       currentPath.StartsWith("/Usuario", StringComparison.OrdinalIgnoreCase) ||
+                       currentPath.StartsWith("/Relatorios", StringComparison.OrdinalIgnoreCase);
+
+    // Get User Name
+    string displayName = User?.Identity?.Name ?? "Usuário";
+    AlphaEssence.Infrastructure.Entities.AppUser? currentUser = null;
+    if (User?.Identity?.IsAuthenticated == true)
+    {
+        // Note: This is an async call in a view, which is generally discouraged but acceptable for small scale logic in Layout
+        // To do this properly we should use a ViewComponent or a Service
+        currentUser = await UserManager.GetUserAsync(User);
+        if (!string.IsNullOrWhiteSpace(currentUser?.Nome))
+        {
+            displayName = currentUser.Nome.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries)[0]; // Show only first name for cleaner UI
+        }
+    }
+}
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="@initialTheme">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Alpha Essence</title>
+
+    <!-- Bootstrap + Ãcones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+
+    <!-- Fonte moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Seu CSS personalizado -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    
+    <!-- JavaScript customizado do site - carregado antes para garantir execuÃ§Ã£o precoce -->
+    <script src="~/js/site.js"></script>
+</head>
+<body class="page-root">
+
+    <!-- Top Bar -->
+    
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar navbar-expand-lg shadow-sm py-2">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+
+            <!-- LOGO (esquerda total) -->
+            <a class="navbar-brand fw-bold text-white d-flex align-items-center" href="~/" onclick="window.location.href='/' + location.search; return false;">
+                <img src="~/img/1-LOGO/LOGO3.png" alt="Alpha Essence" class="logo">
+            </a>
+
+            <!-- BARRA DE PESQUISA (centralizada) - Oculta no painel -->
+            <button class="btn mobile-menu-btn d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu">
+                <i class="bi bi-list"></i>
+            </button>
+            @if (!isPainelPage)
+            {
+                <form class="search-bar d-flex align-items-center mx-auto" role="search" action="/Home/Catalogo" method="get">
+                    <input class="form-control" type="search" name="q" id="q" placeholder="O que estÃ¡ buscando?" aria-label="Buscar" value="@Context.Request.Query["q"]">
+                    <button class="btn btn-search" type="submit"><i class="bi bi-search"></i></button>
+                </form>
+            }
+
+            <!-- BOTÃ•ES (direita total) -->
+            <ul class="navbar-nav d-none d-lg-flex flex-row align-items-center gap-3 ms-auto">
+                
+                @if (User?.Identity?.IsAuthenticated ?? false)
+                {
+                    var role = User.FindFirst("http://schemas.microsoft.com/ws/2008/06/identity/claims/role")?.Value;
+                    <li class="nav-item">
+                        <span class="nav-link d-flex align-items-center gap-2 user-ident">
+                            <i class="bi bi-person-circle"></i>
+                            <span class="labels text-end">
+                                <span class="user-name">OlÃ¡, @displayName</span>
+                                <small class="user-role">@role</small>
+                            </span>
+                        </span>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-speedometer2"></i> Painel
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" asp-controller="Painel" asp-action="Index">Dashboard Principal</a></li>
+                            @if ((await AuthorizationService.AuthorizeAsync(User, "PodeVisualizarDashboard")).Succeeded)
+                            {
+                                <li><hr class="dropdown-divider"></li>
+                                <li><small class="dropdown-header">GestÃ£o</small></li>
+                                @if ((await AuthorizationService.AuthorizeAsync(User, "PodeVisualizarProduto")).Succeeded) {
+                                    <li><a class="dropdown-item" href="/painel/produtos"><i class="bi bi-box-seam"></i> Produtos</a></li>
+                                }
+                                @if ((await AuthorizationService.AuthorizeAsync(User, "PodeVisualizarPromocao")).Succeeded) {
+                                    <li><a class="dropdown-item" href="/painel/promocoes"><i class="bi bi-tags"></i> PromoÃ§Ãµes</a></li>
+                                }
+                                @if ((await AuthorizationService.AuthorizeAsync(User, "PodeVisualizarUsuario")).Succeeded) {
+                                    <li><a class="dropdown-item" href="/painel/usuarios"><i class="bi bi-people"></i> UsuÃ¡rios</a></li>
+                                }
+                            }
+                            <li><hr class="dropdown-divider"></li>
+                            <li><small class="dropdown-header">Minha Conta</small></li>
+                            <li><a class="dropdown-item" href="/Usuario/Perfil"><i class="bi bi-person"></i> Perfil</a></li>
+                            <li><a class="dropdown-item" href="/Usuario/Historico"><i class="bi bi-receipt"></i> Pedidos</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/Home/Logout"><i class="bi bi-box-arrow-right"></i> Sair</a></li>
+                }
+                else
+                {
+                    <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Login"><i class="bi bi-person-circle"></i> Login</a></li>
+                }
+                @if (!isPainelPage)
+                {
+                    <li class="nav-item position-relative">
+                        <a class="nav-link" asp-area="" asp-controller="Carrinho" asp-action="Index">
+                            <i class="bi bi-cart3 fs-5"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-count">@initialCount</span>
+                        </a>
+                    </li>
+                }
+
+                <li class="nav-item">
+                    <!-- INTERRUPTOR DE TEMA -->
+                    <label class="theme-switch">
+                        <input type="checkbox" id="themeToggle">
+                        <span class="slider"></span>
+                    </label>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ==================== BENEFITS BAR ==================== -->
+    @if (!isPainelPage)
+    {
+        <div class="benefits-bar py-3 d-none d-lg-block">
+            <div class="container text-center">
+                <div class="row g-3 justify-content-center">
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="benefit-item">
+                            <i class="bi bi-truck"></i>
+                            <span>FRETE GRÃTIS</span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="benefit-item">
+                            <i class="bi bi-shield-check"></i>
+                            <span>GARANTIA DE ORIGINALIDADE</span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="benefit-item">
+                            <i class="bi bi-credit-card"></i>
+                            <span>CARTÃƒO / PIX</span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="benefit-item">
+                            <i class="bi bi-cash-coin"></i>
+                            <span>5% OFF NO PIX</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Menu Mobile -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+        <div class="offcanvas-header">
+            <h5 id="mobileMenuLabel">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="d-flex flex-column gap-3">
+                @if (User?.Identity?.IsAuthenticated ?? false)
+                {
+                    var role = User.FindFirst("http://schemas.microsoft.com/ws/2008/06/identity/claims/role")?.Value;
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-person-circle"></i>
+                        <div class="d-flex flex-column">
+                            <strong>OlÃ¡, @displayName</strong>
+                            <small class="text-muted">@role</small>
+                        </div>
+                    </div>
+                    <a class="btn btn-outline-secondary w-100" asp-area="" asp-controller="Painel" asp-action="Index">
+                        <i class="bi bi-speedometer2"></i> Painel
+                    </a>
+                    <a class="btn btn-outline-secondary w-100" asp-controller="Home" asp-action="Logout"><i class="bi bi-box-arrow-right"></i> Sair</a>
+                }
+                else
+                {
+                    <a class="btn btn-outline-secondary w-100" asp-controller="Home" asp-action="Login"><i class="bi bi-person-circle"></i> Login</a>
+                }
+
+                <a class="btn btn-outline-secondary w-100" asp-controller="Carrinho" asp-action="Index"><i class="bi bi-cart3"></i> Carrinho</a>
+
+                <div class="mt-2">
+                    <label class="theme-switch">
+                        <input type="checkbox" id="themeToggleMobile">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="ms-2">Alterar tema</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <!-- Mini Carrinho Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="miniCart" aria-labelledby="miniCartLabel">
+        <div class="offcanvas-header">
+            <h5 id="miniCartLabel">Meu Carrinho <span class="badge bg-danger" id="miniCartCount">@initialCount</span></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="miniCartItems" class="d-flex flex-column gap-2"></div>
+            <hr />
+            <div class="d-flex justify-content-between">
+                <span>Subtotal</span>
+                <strong>R$ <span id="miniCartSubtotal">@((cart?.Subtotal ?? 0m).ToString("F2"))</span></strong>
+            </div>
+            <div class="d-flex justify-content-between">
+                <span>Frete</span>
+                <strong>R$ <span id="miniCartFrete">@((cart?.Frete ?? 0m).ToString("F2"))</span></strong>
+            </div>
+            <div class="d-flex justify-content-between">
+                <span>Desconto</span>
+                <strong>R$ <span id="miniCartDesconto">@((cart?.Desconto ?? 0m).ToString("F2"))</span></strong>
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between">
+                <span>Total</span>
+                <strong>R$ <span id="miniCartTotal">@((cart?.Total ?? 0m).ToString("F2"))</span></strong>
+            </div>
+            <div class="d-grid mt-3">
+                <a class="btn btn-success" href="/Home/Checkout">Finalizar Compra</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer text-center text-white py-3 w-100" style="background-color:#6f42c1;">
+        <h6 class="mb-0">&copy; 2025 Alpha Essence Supplements</h6>
+    </footer>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+    <script>
+        const html = document.documentElement;
+        const toggle = document.getElementById('themeToggle');
+        const toggleMobile = document.getElementById('themeToggleMobile');
+        const cookieTheme = (document.cookie.split('; ').find(r => r.startsWith('theme=')) || '').split('=')[1];
+        const storedTheme = localStorage.getItem('theme');
+        const current = cookieTheme || storedTheme || '@initialTheme';
+        html.setAttribute('data-bs-theme', current);
+        if (toggle) toggle.checked = current === 'light';
+        function setTheme(newTheme) {
+            html.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            document.cookie = `theme=${newTheme};path=/;max-age=31536000`;
+        }
+        function onChangeTheme(evTarget) {
+            const newTheme = evTarget.checked ? 'light' : 'dark';
+            setTheme(newTheme);
+        }
+        toggle?.addEventListener('change', () => {
+            const newTheme = toggle.checked ? 'light' : 'dark';
+            setTheme(newTheme);
+        });
+        toggleMobile?.addEventListener('change', () => onChangeTheme(toggleMobile));
+
+        function renderMiniCart(data) {
+            const itemsEl = document.getElementById('miniCartItems');
+            const countEl = document.getElementById('miniCartCount');
+            const subtotalEl = document.getElementById('miniCartSubtotal');
+            const freteEl = document.getElementById('miniCartFrete');
+            const descontoEl = document.getElementById('miniCartDesconto');
+            const totalEl = document.getElementById('miniCartTotal');
+            if (!itemsEl) return;
+            itemsEl.innerHTML = '';
+            (data.items || []).forEach(i => {
+                const row = document.createElement('div');
+                row.className = 'card p-2';
+                row.innerHTML = `
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="${i.imagemUrl}" style="width:56px;height:56px;object-fit:cover;" class="rounded" loading="lazy" onerror="this.onerror=null; this.src='https://via.placeholder.com/56?text=+';" />
+                        <div class="flex-grow-1">
+                            <div class="fw-semibold">${i.nome}</div>
+                            <small class="text-muted">R$ ${i.preco}</small>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger" data-action="remove" data-id="${i.id}">Remover</button>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 mt-2">
+                        <button class="btn btn-sm btn-outline-secondary" data-action="dec" data-id="${i.id}">-</button>
+                        <input class="form-control form-control-sm" style="width:64px;" value="${i.quantidade}" data-id="${i.id}" />
+                        <button class="btn btn-sm btn-outline-secondary" data-action="inc" data-id="${i.id}">+</button>
+                        <span class="ms-auto">R$ ${i.subtotalItem}</span>
+                    </div>
+                `;
+                itemsEl.appendChild(row);
+            });
+            countEl && (countEl.textContent = data.itemCount);
+            subtotalEl && (subtotalEl.textContent = data.subtotal);
+            freteEl && (freteEl.textContent = data.frete);
+            descontoEl && (descontoEl.textContent = data.desconto);
+            totalEl && (totalEl.textContent = data.total);
+            const off = new bootstrap.Offcanvas('#miniCart');
+            off.show();
+        }
+
+        document.addEventListener('click', function (e) {
+            const btn = e.target.closest('[data-action]');
+            if (!btn) return;
+            if (btn.dataset.busy === '1') return; btn.dataset.busy = '1'; setTimeout(() => { btn.dataset.busy = '0'; }, 150);
+            const id = btn.getAttribute('data-id');
+            const action = btn.getAttribute('data-action');
+            if (action === 'remove') {
+                fetch('/Carrinho/Remover', {
+                    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `produtoId=${encodeURIComponent(id)}`
+                }).then(r => r.json()).then(d => {
+                    // ApÃ³s remover, nÃ£o temos lista atualizada; solicitar atualizaÃ§Ã£o leve
+                    document.getElementById('miniCartSubtotal').textContent = d.subtotal;
+                    document.getElementById('miniCartTotal').textContent = d.total;
+                    document.getElementById('miniCartCount').textContent = d.itemCount;
+                });
+            } else if (action === 'inc' || action === 'dec') {
+                const input = document.querySelector(`input[data-id="${id}"]`);
+                let qtd = parseInt((input?.value || '1').replace(/[^0-9]/g, ''), 10);
+                qtd = action === 'inc' ? qtd + 1 : Math.max(1, qtd - 1);
+                input && (input.value = qtd);
+                fetch('/Carrinho/AtualizarQuantidade', {
+                    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `produtoId=${encodeURIComponent(id)}&novaQuantidade=${encodeURIComponent(qtd)}`
+                }).then(r => r.json()).then(d => {
+                    document.getElementById('miniCartSubtotal').textContent = d.subtotal;
+                    document.getElementById('miniCartTotal').textContent = d.total;
+                    document.getElementById('miniCartCount').textContent = d.itemCount;
+                    const row = input?.closest('.card');
+                    const itemSubtotalEl = row ? row.querySelector('span.ms-auto') : null;
+                    if (itemSubtotalEl && d.subtotalItem) itemSubtotalEl.textContent = `R$ ${d.subtotalItem}`;
+                });
+            }
+        });
+        
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

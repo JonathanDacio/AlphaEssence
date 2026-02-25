@@ -1,0 +1,70 @@
+@model AlphaEssence.Domain.Entities.Categoria
+@{
+    ViewData["Title"] = "Editar Categoria";
+}
+
+<div class="container py-4" style="max-width:600px;">
+    <h2 class="mb-4">Editar Categoria</h2>
+
+    <form asp-action="Editar" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label class="form-label">Nome *</label>
+            <input asp-for="Nome" class="form-control" required />
+            <span asp-validation-for="Nome" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Descrição</label>
+            <textarea asp-for="Descricao" class="form-control" rows="3"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Imagem atual</label>
+            <div class="mb-2">
+                @if (!string.IsNullOrEmpty(Model.Imagem))
+                {
+                    @if (Model.Imagem.StartsWith("data:") || Model.Imagem.Length > 200)
+                    {
+                        <img src="@(Model.Imagem.StartsWith("data:") ? Model.Imagem : $"data:image/png;base64,{Model.Imagem}")"
+                             class="rounded" style="width:100px;height:100px;object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <img src="@Model.Imagem" class="rounded"
+                             style="width:100px;height:100px;object-fit:cover;" />
+                    }
+                }
+                else
+                {
+                    <span class="text-muted">Sem imagem</span>
+                }
+            </div>
+            <label class="form-label">Trocar imagem</label>
+            <input type="file" name="imagemFile" class="form-control" accept="image/*" id="inputImagem" />
+            <div class="mt-2" id="previewContainer" style="display:none;">
+                <img id="preview" class="rounded" style="width:100px;height:100px;object-fit:cover;" />
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<script>
+document.getElementById('inputImagem').addEventListener('change', function(e) {
+    var file = e.target.files[0];
+    if (file) {
+        var reader = new FileReader();
+        reader.onload = function(ev) {
+            document.getElementById('preview').src = ev.target.result;
+            document.getElementById('previewContainer').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>

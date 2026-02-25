@@ -1,0 +1,15 @@
+name                                                                                                                            
+--------------------------------------------------------------------------------------------------------------------------------
+Id                                                                                                                              
+Nome                                                                                                                            
+Descricao                                                                                                                       
+Preco                                                                                                                           
+Peso                                                                                                                            
+Sabor                                                                                                                           
+Beneficios                                                                                                                      
+ImagemPrincipal                                                                                                                 
+CategoriaId                                                                                                                     
+MarcaId                                                                                                                         
+Custo                                                                                                                           
+
+(11 rows affected)

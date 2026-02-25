@@ -1,0 +1,127 @@
+@model AlphaEssence.Web.Models.RelatorioDetalhePeriodoVm
+@{
+    ViewData["Title"] = "Detalhes do Período";
+}
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Detalhes do Período</h2>
+            <p class="text-muted">@Model.DescricaoPeriodo</p>
+        </div>
+        <button onclick="window.close()" class="btn btn-outline-secondary">Fechar</button>
+    </div>
+
+    <!-- Resumo do Período -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card text-white" style="background-color: rgba(138, 43, 226, 0.9);">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 opacity-75">Total de Vendas</h6>
+                    <h3 class="card-title mb-0">R$ @Model.TotalVendas.ToString("N2")</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white" style="background-color: rgba(75, 192, 192, 0.9);">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 opacity-75">Total de Custo</h6>
+                    <h3 class="card-title mb-0">R$ @Model.TotalCusto.ToString("N2")</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white" style="background-color: rgba(108, 33, 196, 0.9);">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 opacity-75">Lucro Líquido</h6>
+                    <h3 class="card-title mb-0">R$ @Model.TotalLucro.ToString("N2")</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Pedidos.Any())
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i>
+            Nenhum pedido encontrado para este período.
+        </div>
+    }
+    else
+    {
+        <!-- Lista de Pedidos -->
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Pedidos (@Model.Pedidos.Count)</h5>
+                
+                @foreach (var pedido in Model.Pedidos)
+                {
+                    <div class="border rounded p-3 mb-3">
+                        <!-- Cabeçalho do Pedido -->
+                        <div class="row mb-2">
+                            <div class="col-md-6">
+                                <h6 class="mb-1">
+                                    <i class="bi bi-receipt me-2"></i>
+                                    Pedido #@pedido.PedidoId
+                                </h6>
+                                <small class="text-muted">
+                                    @pedido.DataPedido.ToString("dd/MM/yyyy HH:mm")
+                                </small>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <div><strong>Cliente:</strong> @pedido.NomeUsuario</div>
+                                <small class="text-muted">@pedido.EmailUsuario</small>
+                            </div>
+                        </div>
+
+                        <!-- Tabela de Itens -->
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover mb-2">
+                                <thead style="background-color: #f8f9fa;">
+                                    <tr>
+                                        <th>Produto</th>
+                                        <th class="text-center">Qtd</th>
+                                        <th class="text-end">Preço Unit.</th>
+                                        <th class="text-end">Custo Unit.</th>
+                                        <th class="text-end">Subtotal</th>
+                                        <th class="text-end">Lucro</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in pedido.Itens)
+                                    {
+                                        <tr>
+                                            <td>@item.NomeProduto</td>
+                                            <td class="text-center">@item.Quantidade</td>
+                                            <td class="text-end">R$ @item.PrecoUnitario.ToString("N2")</td>
+                                            <td class="text-end text-muted">R$ @item.CustoUnitario.ToString("N2")</td>
+                                            <td class="text-end"><strong>R$ @item.SubtotalVenda.ToString("N2")</strong></td>
+                                            <td class="text-end text-success"><strong>R$ @item.LucroItem.ToString("N2")</strong></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Totais do Pedido -->
+                        <div class="row mt-2 pt-2 border-top">
+                            <div class="col-md-4">
+                                <small class="text-muted">Total:</small>
+                                <strong class="ms-2">R$ @pedido.TotalPedido.ToString("N2")</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted">Custo:</small>
+                                <span class="ms-2">R$ @pedido.CustoPedido.ToString("N2")</span>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted">Lucro:</small>
+                                <strong class="ms-2 text-success">R$ @pedido.LucroPedido.ToString("N2")</strong>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

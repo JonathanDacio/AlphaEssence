@@ -1,0 +1,1763 @@
+:root {
+    --bs-primary: #6f42c1;
+    --bs-primary-rgb: 111, 66, 193;
+    --bs-link-color: #6f42c1;
+    --bs-link-hover-color: #5a32a3;
+    --bs-success: #8e44ad;
+    /* A different shade of purple for 'success' elements to keep them verified but purple */
+    --bs-success-rgb: 142, 68, 173;
+    --bs-info: #9b59b6;
+    --bs-info-rgb: 155, 89, 182;
+}
+
+/* Force buttons that might be hardcoded in BS to follow suit if variables aren't enough */
+.btn-primary {
+    --bs-btn-bg: #6f42c1;
+    --bs-btn-border-color: #6f42c1;
+    --bs-btn-hover-bg: #5a32a3;
+    --bs-btn-hover-border-color: #5931a0;
+}
+
+.btn-success {
+    --bs-btn-bg: #8e44ad;
+    --bs-btn-border-color: #8e44ad;
+    --bs-btn-hover-bg: #732d91;
+    --bs-btn-hover-border-color: #6b2a87;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #6f42c1;
+    --bs-btn-border-color: #6f42c1;
+    --bs-btn-hover-bg: #6f42c1;
+    --bs-btn-hover-border-color: #6f42c1;
+    --bs-btn-active-bg: #6f42c1;
+    --bs-btn-active-border-color: #6f42c1;
+}
+
+.text-primary {
+    color: #6f42c1 !important;
+}
+
+.text-success {
+    color: #8e44ad !important;
+}
+
+/* ===== Transição suave entre modos de tema ===== */
+html,
+body,
+.navbar,
+.benefits-bar,
+.benefit-item,
+.search-bar input,
+.search-bar .btn-search,
+.card,
+.category-card {
+    transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease, filter 0.6s ease;
+}
+
+/* Tipografia global mais bonita */
+body {
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+}
+
+/* Links no tema escuro: branco em vez de azul */
+html[data-bs-theme="dark"] a {
+    color: #fff;
+}
+
+html[data-bs-theme="dark"] a:visited {
+    color: #fff;
+}
+
+html[data-bs-theme="dark"] a:hover {
+    color: #e6e6e6;
+}
+
+/* ===========================
+   DETALHES DO PRODUTO
+   Layout de 3 colunas com galeria e variações
+   =========================== */
+
+
+
+.benefits-panel {
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 12px;
+}
+
+.benefits-list .benefit-item-sm {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+}
+
+.benefits-list .benefit-item-sm i {
+    color: #6f42c1;
+}
+
+.image-panel {
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 360px;
+}
+
+.image-wrapper {
+    position: relative;
+}
+
+.img-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+    transition: all .2s ease;
+    z-index: 2;
+}
+
+.img-nav-btn:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+}
+
+.img-nav-btn.prev {
+    left: 12px;
+}
+
+.img-nav-btn.next {
+    right: 12px;
+}
+
+.main-product-img {
+    max-height: 320px;
+    width: auto;
+    object-fit: contain;
+}
+
+.thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    /* centraliza miniaturas */
+    align-items: center;
+}
+
+.thumb {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 8px;
+    padding: 4px;
+    background: var(--bs-body-bg);
+    cursor: pointer;
+    opacity: 0.9;
+}
+
+.thumb:hover {
+    opacity: 1;
+}
+
+.thumb.active {
+    border-color: #6f42c1;
+    box-shadow: 0 0 0 2px rgba(111, 66, 193, .25);
+}
+
+.buy-box {
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 12px;
+}
+
+/* Badges no topo do buy-box */
+.tag-badge {
+    background-color: #ff3b30;
+    color: #fff;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.launch-badge {
+    background-color: #6f42c1;
+    color: #fff;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.price-line .price {
+    color: #178a00;
+    font-weight: 700;
+    margin-left: 8px;
+}
+
+.price-line .pix-line {
+    color: #666;
+    font-size: 0.9rem;
+    margin-left: 8px;
+}
+
+.link-payment {
+    font-size: 0.9rem;
+    color: #6f42c1;
+}
+
+.link-payment:hover {
+    color: #5a32a3;
+}
+
+.cashback-pill {
+    background-color: #e8f7e9;
+    color: #178a00;
+    border: 1px solid #bfe3c2;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.qty-btn {
+    width: 42px;
+}
+
+.frete-box {
+    padding: 8px 0;
+}
+
+.frete-input {
+    max-width: 160px;
+}
+
+.payment-icons i {
+    font-size: 1.2rem;
+    color: var(--bs-body-color);
+}
+
+.variant-pill {
+    border: 1px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.variant-pill:hover {
+    border-color: #6f42c1;
+    box-shadow: 0 2px 8px rgba(111, 66, 193, .2);
+}
+
+.variant-pill.active {
+    background: #6f42c1;
+    color: #fff;
+    border-color: #6f42c1;
+}
+
+@media (max-width: 992px) {
+    .image-panel {
+        min-height: 280px;
+    }
+
+    .main-product-img {
+        max-height: 240px;
+    }
+}
+
+html {
+    transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+body {
+    transition: background-color 0.6s ease, color 0.6s ease;
+    will-change: background-color, color;
+}
+
+/* Layout root para ancorar o rodapé ao final sem espaço abaixo */
+.page-root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.site-footer {
+    background-color: #6f42c1;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+}
+
+:root {
+    --footer-height: 56px;
+}
+
+@media (max-width: 576px) {
+    :root {
+        --footer-height: 64px;
+    }
+}
+
+/* Rodapé não fixo: sem padding extra no main */
+
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* ===================== NAVBAR / ALINHAMENTO ===================== */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1040;
+    background-color: var(--bs-body-bg);
+}
+
+/* LOGO TOTALMENTE À ESQUERDA */
+.logo {
+    width: 180px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+/* CENTRALIZAÇÃO VISUAL DA SEARCH BAR */
+.search-bar {
+    position: absolute;
+    /* permite centralizar independentemente dos lados */
+    left: 50%;
+    /* joga pro centro horizontal */
+    transform: translateX(-50%);
+    /* corrige o deslocamento */
+    /* Reduz a largura para evitar corte quando logado (ex.: Administrador) */
+    width: 38%;
+    max-width: 520px;
+    /* limita para larguras muito grandes */
+    display: flex;
+}
+
+/* Input estilizado (modo claro/escuro compatível) */
+.search-bar input {
+    border-radius: 30px 0 0 30px;
+    border: 1px solid #6f42c1;
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    height: 42px;
+    transition: 0.3s ease;
+}
+
+.search-bar input:focus {
+    border-color: #6f42c1;
+    box-shadow: 0 0 5px rgba(111, 66, 193, 0.6);
+}
+
+/* Botão de busca */
+.search-bar .btn-search {
+    border-radius: 0 30px 30px 0;
+    background-color: #6f42c1;
+    color: #fff;
+    border: none;
+    height: 42px;
+    width: 45px;
+}
+
+.search-bar .btn-search:hover {
+    background-color: #5a32a3;
+}
+
+/* Sugestões da busca */
+
+
+
+/* === BARRA DE BENEFÍCIOS === */
+.benefits-bar {
+    padding: 20px 0;
+}
+
+.mobile-menu-btn {
+    border: 1px solid #6f42c1;
+    color: #6f42c1;
+    background-color: rgba(111, 66, 193, 0.08);
+}
+
+html[data-bs-theme="light"] .mobile-menu-btn:hover {
+    background-color: rgba(111, 66, 193, 0.16);
+}
+
+html[data-bs-theme="dark"] .mobile-menu-btn {
+    border-color: #ffffff;
+    color: #ffffff;
+    background-color: transparent;
+}
+
+html[data-bs-theme="dark"] .mobile-menu-btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 12px;
+    padding: 12px 20px;
+    border: 1px solid #7a2fff;
+    box-shadow: 0 0 8px rgba(122, 47, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+.benefit-item i {
+    font-size: 1.2rem;
+}
+
+.benefit-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(163, 102, 255, 0.6);
+}
+
+/* === RESPONSIVIDADE === */
+@media (max-width: 992px) {
+    .benefit-item {
+        font-size: 0.9rem;
+        padding: 10px 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .benefits-bar .row {
+        gap: 10px;
+    }
+
+    .benefit-item {
+        flex-direction: row;
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .benefit-item {
+        font-size: 0.85rem;
+        padding: 10px;
+        gap: 6px;
+    }
+
+    .benefit-item i {
+        font-size: 1rem;
+    }
+}
+
+/* ===================== PRODUTOS RELACIONADOS (alinhamento de botões) ===================== */
+.related-section .col-lg-3,
+.related-section .col-md-4,
+.related-section .col-sm-6 {
+    display: flex;
+}
+
+.related-section .card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.related-section .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.related-section .btn-view {
+    margin-top: auto;
+    /* força alinhar na mesma linha (base do card) */
+}
+
+
+
+/* ===================== MENU DIREITO ===================== */
+.navbar-nav {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Identidade do usuário empilhada (nome em cima, papel embaixo) */
+.user-ident .labels {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+    max-width: 160px;
+    /* controla largura para não invadir a search */
+}
+
+.user-ident .user-name {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.user-ident .user-role {
+    color: var(--bs-secondary-color);
+    white-space: nowrap;
+    font-size: 0.75rem;
+}
+
+@media (max-width: 992px) {
+    .user-ident .labels {
+        max-width: 140px;
+    }
+}
+
+/* ===================== INTERRUPTOR DE TEMA ESTILIZADO ===================== */
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #ccc;
+    border-radius: 34px;
+    transition: background-color 0.6s ease;
+}
+
+.slider:before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.6s ease, background-color 0.6s ease, box-shadow 0.6s ease;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Quando o modo dark estiver ativo */
+input:checked+.slider {
+    background-color: #6f42c1;
+}
+
+input:checked+.slider:before {
+    transform: translateX(24px);
+}
+
+/* Ícone de sol e lua dentro do switch */
+.slider::after {
+    content: "🌙";
+    position: absolute;
+    right: 6px;
+    top: 3px;
+    font-size: 14px;
+    transition: 0.6s ease;
+}
+
+input:checked+.slider::after {
+    content: "☀️";
+    left: 6px;
+    right: auto;
+}
+
+/* ===================== RESPONSIVIDADE ===================== */
+@media (max-width: 992px) {
+    .search-bar {
+        position: static;
+        transform: none;
+        width: 70%;
+        /* um pouco menor para caber com mais itens na navbar */
+        margin: 10px auto;
+    }
+}
+
+/* ===================== */
+/* Controles do Carrossel */
+/* ===================== */
+/* Botão de controle (o âncora invisível que contém o ícone) */
+#carouselProducts .carousel-control-prev,
+#carouselProducts .carousel-control-next {
+    /* Posicionamento Original */
+    top: 50%;
+    transform: translateY(-50%);
+    /* Cria o Círculo Roxo no botão pai */
+    width: 40px;
+    /* Largura do círculo */
+    height: 40px;
+    /* Altura do círculo */
+    background-color: #6c4ab6;
+    /* O roxo da sua categoria */
+    border-radius: 50%;
+    opacity: 1;
+    /* Garante que o botão seja totalmente visível (opcional, mas recomendado) */
+    z-index: 10;
+    /* garante ficar acima de outros elementos (ex.: footer) */
+}
+
+/* Distância lateral (deve ser aplicada ao botão pai) */
+#carouselProducts .carousel-control-prev {
+    left: -60px;
+    /* Desktop: afasta botão da borda externa */
+}
+
+#carouselProducts .carousel-control-next {
+    right: -60px;
+    /* Desktop: afasta botão da borda externa */
+}
+
+/* O Ícone da Seta (o span interno) */
+#carouselProducts .carousel-control-prev-icon,
+#carouselProducts .carousel-control-next-icon {
+    filter: invert(1) grayscale(100%) brightness(200%);
+    width: 100%;
+    height: 100%;
+    background-size: 50% 50%;
+}
+
+
+/* CARDS DE CATEGORIA */
+.category-card {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 10px auto;
+    display: flEX;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.category-card img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.category-title {
+    font-size: 0.9rem;
+    text-align: center;
+    word-wrap: break-word;
+    margin-top: 5px;
+    /* Garante que a cor siga o tema (evita azul no tema claro) */
+    color: var(--bs-body-color);
+    font-weight: 600;
+}
+
+/* Título de categoria em branco no tema escuro */
+html[data-bs-theme="dark"] .category-title {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* =====================
+   Carrinho: visibilidade e contraste
+   ===================== */
+/* Remover barra de rolagem horizontal visível em telas grandes */
+@media (min-width: 992px) {
+    .table-responsive {
+        overflow-x: hidden;
+    }
+}
+
+/* Ocultar scrollbar visual, mantendo rolagem quando necessário */
+html[data-bs-theme="dark"] .table-responsive {
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE/Edge */
+}
+
+html[data-bs-theme="dark"] .table-responsive::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari */
+}
+
+/* Melhorar contraste do texto da tabela no tema escuro */
+html[data-bs-theme="dark"] .card .table thead th,
+html[data-bs-theme="dark"] .card .table tbody td {
+    color: #fff;
+}
+
+@media (min-width: 576px) {
+    .category-title {
+        font-size: 1rem;
+    }
+}
+
+/* ===== MOBILE/TABLET AJUSTES DE HEADER ===== */
+@media (max-width: 992px) {
+
+    /* Oculta barra de benefícios em mobile/tablet (já reforçado via classe) */
+    .benefits-bar {
+        display: none !important;
+    }
+
+    /* Header: empilhar logo e busca sem sobreposição */
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 0.8rem 1rem;
+    }
+
+    .navbar .navbar-brand {
+        position: static !important;
+        left: auto;
+        transform: none !important;
+        z-index: 1;
+        margin-bottom: 4px;
+    }
+
+    .navbar .search-bar {
+        position: static !important;
+        transform: none !important;
+        width: 100%;
+        max-width: 640px;
+        margin: 0 auto;
+        z-index: 0;
+    }
+}
+
+/* ===== CATEGORIAS: alinhamento de títulos em mobile ===== */
+@media (max-width: 576px) {
+    .category-title {
+        min-height: 2.4em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        word-break: break-word;
+    }
+
+    /* Exibir apenas 6 categorias (3x2) no mobile */
+    .categories-grid>div:nth-child(n+7) {
+        display: none !important;
+    }
+}
+
+/* ===== CATEGORIAS: corrigir layout 576–767 (3 por linha, sem sobreposição) ===== */
+@media (min-width: 576px) and (max-width: 768px) {
+    .categories-grid>div {
+        flex: 0 0 33.333%;
+        max-width: 33.333%;
+    }
+
+    .category-card {
+        width: 110px;
+        height: 110px;
+        margin-bottom: 8px;
+    }
+
+    .category-title {
+        min-height: 2.4em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        word-break: break-word;
+    }
+}
+
+/* ===========================
+   PRODUCT CARDS (PREMIUM)
+   =========================== */
+.product-card-light {
+    border: 1px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.product-card-light:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(111, 66, 193, 0.15) !important;
+}
+
+.product-card-light .card-img-top {
+    height: 250px;
+    object-fit: contain;
+    background-color: #f8f9fa;
+    /* Light background for separation */
+    padding: 15px;
+    transition: transform 0.5s ease;
+}
+
+html[data-bs-theme="dark"] .product-card-light .card-img-top {
+    background-color: #fff;
+}
+
+.product-card-light:hover .card-img-top {
+    transform: scale(1.03);
+}
+
+.product-card-light .card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-card-light .product-title {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+    min-height: 2.8em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    color: var(--bs-body-color);
+}
+
+.product-card-light .product-price {
+    margin-top: auto;
+    margin-bottom: 1rem;
+}
+
+.product-card-light .price-original {
+    font-size: 0.85rem;
+    color: var(--bs-secondary-color);
+}
+
+.product-card-light .price-pix {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #178a00;
+}
+
+.product-card-light .price-pix-label {
+    font-size: 0.75rem;
+    color: #178a00;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.btn-product-green {
+    background-color: #178a00;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-product-green:hover {
+    background-color: #136b00;
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(23, 138, 0, 0.3);
+}
+
+.product-fav {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6f42c1;
+    z-index: 5;
+    transition: all 0.2s ease;
+}
+
+.product-fav:hover {
+    background: #6f42c1;
+    color: #fff;
+}
+
+/* ===== LANÇAMENTOS / GRID: dois por linha em mobile/tablet ===== */
+@media (max-width: 992px) {
+    .cards-row {
+        gap: 0.75rem;
+    }
+
+    .cards-row .product-card-light {
+        flex: 0 0 calc(50% - 0.75rem);
+        max-width: calc(50% - 0.75rem);
+        min-width: 0;
+    }
+
+    .product-grid>div {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    .product-grid>div:only-child,
+    .product-grid>div:nth-last-child(1):nth-child(odd) {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* ===== Carrossel: manter setas visíveis sem alterar layout desktop ===== */
+@media (max-width: 992px) {
+
+    #carouselProducts .carousel-control-prev,
+    #carouselProducts .carousel-control-next {
+        opacity: 1;
+        width: 32px;
+        height: 32px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+    }
+
+    #carouselProducts .carousel-control-prev {
+        left: 8px;
+    }
+
+    #carouselProducts .carousel-control-next {
+        right: 8px;
+    }
+}
+
+/* ===== Carrossel: indicadores abaixo dos cards (sem sobreposição) ===== */
+#carouselProducts .carousel-indicators {
+    position: static;
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+#carouselProducts .carousel-indicators [data-bs-target] {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #6c4ab6;
+    opacity: 0.4;
+}
+
+#carouselProducts .carousel-indicators .active {
+    opacity: 1;
+}
+
+@media (max-width: 576px) {
+    #carouselProducts .carousel-indicators {
+        margin-top: 12px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    #carouselProducts .carousel-indicators {
+        margin-top: 18px;
+    }
+}
+
+@media (min-width: 992px) {
+    #carouselProducts .carousel-indicators {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 320px) {
+    #carouselProducts .cards-row {
+        gap: 12px;
+    }
+
+    #carouselProducts .product-card-light {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 12px;
+    }
+
+    #carouselProducts .product-card-light .card-img-top {
+        height: 140px !important;
+        width: auto;
+        object-fit: contain !important;
+    }
+
+    #carouselProducts .product-title {
+        font-size: 0.95rem;
+        line-height: 1.25;
+        word-break: keep-all;
+    }
+
+    #carouselProducts .price-pix {
+        font-size: 1rem;
+    }
+
+    #carouselProducts .btn-product-green {
+        padding: 8px 12px;
+        font-size: 0.95rem;
+        white-space: nowrap;
+    }
+}
+
+@media (min-width: 321px) and (max-width: 375px) {
+    #carouselProducts .cards-row {
+        gap: 10px;
+    }
+
+    #carouselProducts .product-card-light {
+        flex: 0 0 calc(50% - 10px);
+        max-width: calc(50% - 10px);
+        padding: 12px;
+    }
+
+    #carouselProducts .product-card-light .card-img-top {
+        height: 160px !important;
+        object-fit: contain !important;
+    }
+
+    #carouselProducts .product-title {
+        font-size: 0.98rem;
+        line-height: 1.25;
+    }
+
+    #carouselProducts .btn-product-green {
+        padding: 8px 12px;
+        font-size: 0.95rem;
+    }
+}
+
+@media (min-width: 376px) and (max-width: 425px) {
+    #carouselProducts .cards-row {
+        gap: 12px;
+    }
+
+    #carouselProducts .product-card-light {
+        flex: 0 0 calc(50% - 12px);
+        max-width: calc(50% - 12px);
+        padding: 14px;
+    }
+
+    #carouselProducts .product-card-light .card-img-top {
+        height: 180px !important;
+        object-fit: contain !important;
+    }
+
+    #carouselProducts .product-title {
+        font-size: 1rem;
+        line-height: 1.3;
+    }
+
+    #carouselProducts .btn-product-green {
+        padding: 9px 14px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 320px) {
+    .categories-grid {
+        gap: 8px;
+    }
+
+    .categories-grid .category-card {
+        width: 96px;
+        height: 96px;
+        margin-bottom: 6px;
+    }
+
+    .categories-grid .category-card img {
+        max-width: 80px;
+        height: auto;
+    }
+
+    .categories-grid .category-title {
+        font-size: 0.75rem;
+        line-height: 1.1;
+        margin-top: 2px;
+    }
+}
+
+@media (min-width: 321px) and (max-width: 375px) {
+    .categories-grid {
+        gap: 10px;
+    }
+
+    .categories-grid .category-card {
+        width: 110px;
+        height: 110px;
+        margin-bottom: 6px;
+    }
+
+    .categories-grid .category-card img {
+        max-width: 88px;
+        height: auto;
+    }
+
+    .categories-grid .category-title {
+        font-size: 0.85rem;
+        line-height: 1.2;
+    }
+}
+
+/* ===========================
+
+  Forçar estilo "cards claros" por cima do tema escuro
+
+  Cole este bloco NO FINAL do seu CSS (para sobrescrever o tema)
+
+===========================*/
+
+/* Container geral (fundo claro como na primeira imagem) */
+
+.section-lancamentos {
+    background-color: #f6f6f6 !important;
+    padding: 32px 0 !important;
+}
+
+/* Card - aparência clara (apenas para cards de produto) */
+
+.product-card-light,
+.card-produto {
+    border-radius: 10px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 18px;
+    text-align: center;
+    position: relative;
+    /* para badges */
+
+    overflow: visible;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+/* Hover */
+
+.card:hover,
+.card-produto:hover {
+    transform: translateY(-6px) !important;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Forçar imagem menor e centralizada (como na primeira foto) */
+
+.product-card-light img,
+.card-produto img {
+    display: block !important;
+    margin: 0 auto 12px auto !important;
+    max-width: 160px !important;
+    height: auto !important;
+}
+
+/* Título do produto */
+
+.product-card-light .card-title,
+.card-produto h3,
+.product-card-light .titulo-produto {
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    margin: 10px 0 6px 0 !important;
+}
+
+/* Estrelas */
+
+.product-card-light .rating,
+.card-produto .estrelas {
+    color: #ffca28 !important;
+    margin-bottom: 8px !important;
+    font-size: 1rem !important;
+}
+
+/* Preços */
+
+.product-card-light .preco-original,
+.product-card-light .valor-cor {
+    color: #555 !important;
+    font-size: 0.95rem !important;
+    margin: 4px 0 !important;
+}
+
+.product-card-light .preco-pix,
+.card-produto .preco-pix {
+    color: #178a00 !important;
+    font-weight: 700 !important;
+    font-size: 1.15rem !important;
+    margin-top: 6px !important;
+}
+
+/* Botão verde nos cards de produto */
+
+.product-card-light .btn,
+.card-produto .btn-ver,
+.card .ver-produto {
+    background-color: #178a00 !important;
+    color: #fff !important;
+    border: none !important;
+    padding: 10px 18px !important;
+    border-radius: 5px !important;
+    font-weight: 700 !important;
+    display: inline-block !important;
+    width: 100% !important;
+    /* igual à primeira imagem */
+
+    box-shadow: none !important;
+}
+
+/* Badges (% OFF e LANÇAMENTO) */
+
+.product-card-light .badge-desconto,
+.card-produto .badge-desconto {
+    position: absolute !important;
+    top: 12px !important;
+    left: 12px !important;
+    background: #d33 !important;
+    color: #fff !important;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06) !important;
+}
+
+.product-card-light .badge-lancamento,
+.card-produto .badge-lancamento {
+    position: absolute !important;
+    top: 38px !important;
+    left: 12px !important;
+    background: #ff4d4d !important;
+    color: #fff !important;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+    font-size: 0.72rem !important;
+}
+
+/* Forçar texto dentro do card legível no fundo branco */
+
+.product-card-light * {
+    color: inherit;
+}
+
+/* Responsividade: diminuir tamanho de imagem e texto em telas pequenas */
+
+@media (max-width: 768px) {
+
+    .card img,
+    .card-produto img {
+        max-width: 120px !important;
+    }
+
+    .card .btn,
+    .card-produto .btn-ver {
+        padding: 8px 12px !important;
+    }
+}
+
+/* ===============================
+   CARDS DE LANÇAMENTOS (NOVO VISUAL)
+   Adaptado para modo claro e escuro
+   =============================== */
+
+.cards-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+}
+
+/* Lançamentos: 2 cards por slide apenas em mobile/tablet */
+@media (max-width: 992px) {
+    #carouselProducts .carousel-item .cards-row .product-card-light {
+        flex: 0 0 calc(50% - 18px);
+        max-width: calc(50% - 18px);
+    }
+}
+
+/* CARD PADRÃO */
+.product-card-light {
+    flex: 0 1 calc(25% - 18px);
+    /* até 4 por linha */
+    max-width: 250px;
+    min-width: 200px;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+}
+
+/* Hover */
+.product-card-light:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Imagem */
+.product-card-light img {
+    max-width: 140px;
+    max-height: 150px;
+    margin: 0 auto 10px;
+    display: block;
+    object-fit: contain;
+}
+
+/* Título */
+.product-card-light .product-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Estrelas */
+.product-card-light .product-rating {
+    color: #ffca28;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+/* Preços */
+.product-card-light .product-price {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+.product-card-light .price-original {
+    color: #666;
+    display: block;
+}
+
+.product-card-light .price-pix {
+    color: #178a00;
+    font-weight: 700;
+    display: block;
+    font-size: 1.1rem;
+}
+
+.product-card-light .price-pix-label {
+    color: #444;
+    font-size: 0.85rem;
+}
+
+/* Botão verde */
+.btn-product-green {
+    background-color: #178a00;
+    color: #fff !important;
+    font-weight: 700;
+    border-radius: 8px;
+    border: none;
+    display: block;
+    /* garante largura total e evita comportamento inline inesperado */
+    text-align: center;
+    padding: 12px 16px;
+    width: 100%;
+    min-height: 44px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none !important;
+    box-shadow: 0 4px 10px rgba(23, 138, 0, 0.15);
+    transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+    margin: 12px 0 0;
+    /* ocupar toda a largura do card */
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.btn-product-green:hover {
+    background-color: #106b00;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(23, 138, 0, 0.22);
+}
+
+/* Centralizar possíveis botões outline dentro do card */
+.product-card-light .btn-outline-secondary {
+    display: block;
+    width: 100%;
+    margin: 12px 0 0;
+}
+
+/* Centralizar qualquer botão padrão dentro do card de produto */
+.product-card-light .card-body .btn {
+    display: block;
+    width: 100%;
+    margin: 12px 0 0;
+    margin-top: auto;
+    /* empurra o botão para o rodapé do card */
+}
+
+/* Garantir que o botão VER PRODUTO também vá ao rodapé, mesmo sem classe .btn */
+.product-card-light .card-body .btn-product-green {
+    margin-top: auto;
+}
+
+/* Tornar o corpo do card flex para alinhar conteúdos e o botão no rodapé */
+.product-card-light .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-height: 210px;
+    /* aumenta espaço interno para o botão não cortar */
+}
+
+/* Botão de marca (roxo) para ações do carrinho e gerais */
+.btn-brand {
+    background-color: #6f42c1;
+    color: #fff !important;
+    border: none;
+}
+
+.btn-brand:hover {
+    background-color: #5a32a3;
+    color: #fff;
+}
+
+/* Checkout responsivo */
+.checkout-items .item-row img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+
+    .checkout-items .item-row .col-6,
+    .checkout-items .item-row .col-3 {
+        width: 100%;
+        text-align: left !important;
+        margin-top: 8px;
+    }
+
+    .checkout-items .qty-input {
+        width: 56px !important;
+    }
+}
+
+/* ===============================
+   COMPONENTES DO CARD DE PRODUTO
+   =============================== */
+
+.product-card-light .card-img-top {
+    height: 230px !important;
+    object-fit: contain !important;
+    display: block;
+    margin: 0 auto 8px;
+}
+
+.product-card-light .product-title {
+    font-size: 1rem;
+    font-weight: 400;
+    /* letra normal, sem negrito */
+    color: #333;
+    margin: 8px 0 6px;
+}
+
+.product-card-light .product-rating {
+    color: #ffca28;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.product-card-light .product-price {
+    font-size: 0.95rem;
+}
+
+.product-card-light .price-original {
+    color: #666;
+}
+
+.product-card-light .installments {
+    color: #555;
+}
+
+.product-card-light .price-pix {
+    color: #178a00;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.product-card-light .price-pix-label {
+    color: #444;
+    font-size: 0.85rem;
+}
+
+/* Ícone de favorito (coração) no topo direito */
+.product-card-light .product-fav {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #c7c7c7;
+    border: 1px solid #e9e9e9;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.product-card-light .product-fav:hover {
+    color: #ff4d4d;
+    border-color: #ffd1d1;
+}
+
+/* Badges */
+.product-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #d33;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+/* ===========================
+   TEMA CLARO E ESCURO
+   =========================== */
+
+/* CLARO */
+[data-bs-theme="light"] .product-card-light {
+    background: #fff;
+    color: #222;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+}
+
+/* ESCURO */
+/* No tema escuro, manter os cards de produto BRANCOS para destacar o conteúdo */
+[data-bs-theme="dark"] .product-card-light {
+    background: #ffffff !important;
+    color: #222 !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Garantir que títulos e textos de desconto/parcelas fiquem bem escuros no fundo branco (dark mode) */
+[data-bs-theme="dark"] .product-card-light .product-title,
+[data-bs-theme="dark"] .product-card-light .product-price,
+[data-bs-theme="dark"] .product-card-light .product-price small,
+[data-bs-theme="dark"] .product-card-light .installments,
+[data-bs-theme="dark"] .product-card-light .price-pix-label {
+    color: #111 !important;
+    opacity: 1 !important;
+}
+
+/* Preço antigo (riscado) no dark mode: manter igual ao modo claro */
+[data-bs-theme="dark"] .product-card-light .price-original {
+    color: #666 !important;
+    opacity: 1 !important;
+}
+
+/* Botões permanecem com texto branco para contraste */
+[data-bs-theme="dark"] .product-card-light .btn {
+    color: #fff !important;
+}
+
+/* ===========================
+   RESPONSIVIDADE
+   =========================== */
+
+/* 3 por linha (tablet) */
+@media (max-width: 992px) {
+    .product-card-light {
+        flex: 0 1 calc(33.333% - 18px);
+        max-width: 220px;
+    }
+}
+
+/* 2 por linha (celular grande) */
+@media (max-width: 768px) {
+    .product-card-light {
+        flex: 0 1 calc(50% - 18px);
+        max-width: 200px;
+    }
+
+    .product-card-light img {
+        max-width: 120px;
+    }
+}
+
+/* 1 por linha (celular pequeno) */
+@media (max-width: 480px) {
+    .product-card-light {
+        flex: 0 1 100%;
+        max-width: 100%;
+    }
+}
+
+/* Tamanho fixo no desktop para igualar ao exemplo (sem afetar mobile/tablet) */
+@media (min-width: 1200px) {
+    .product-card-light {
+        /* altura fixa para alinhar o botão no rodapé em todos os cards */
+        height: 520px !important;
+        /* aumenta um pouco a altura do card no desktop */
+        /* largura flexível para caber vários cards lado a lado (até 4 por linha) */
+        flex: 0 1 calc(25% - 18px);
+        max-width: 330px;
+        box-sizing: border-box;
+    }
+}
+
+/* Transformar o card em flex coluna para o body ocupar o restante */
+.product-card-light {
+    display: flex;
+    flex-direction: column;
+}
+
+/* O corpo do card cresce para empurrar o botão ao rodapé do card */
+.product-card-light .card-body {
+    flex: 1 1 auto;
+}
+
+@media (min-width: 320px) and (max-width: 425px) {
+    .row.product-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        row-gap: 14px;
+    }
+
+    .row.product-grid>[class^="col-"],
+    .row.product-grid>[class*=" col-"] {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .row.product-grid .product-card-light {
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .row.product-grid .card.h-100 {
+        height: auto !important;
+    }
+
+    .row.product-grid .product-card-light .card-img-top {
+        height: 170px !important;
+        object-fit: contain !important;
+    }
+
+    .row.product-grid .product-card-light .product-title {
+        font-size: 1rem;
+        line-height: 1.3;
+    }
+
+    .row.product-grid .btn-product-green {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 16px;
+        font-size: 1rem;
+        line-height: 1.2;
+        white-space: normal;
+    }
+
+    #carouselProducts .cards-row {
+        gap: 12px;
+    }
+
+    #carouselProducts .carousel-item .cards-row .product-card-light {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    #carouselProducts .product-card-light .card-img-top {
+        height: 170px !important;
+        object-fit: contain !important;
+    }
+
+    #carouselProducts .product-title {
+        font-size: 1rem;
+        line-height: 1.3;
+    }
+
+    #carouselProducts .price-pix {
+        font-size: 1.1rem;
+    }
+
+    #carouselProducts .btn-product-green {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 16px;
+        font-size: 1rem;
+        line-height: 1.2;
+        white-space: normal;
+    }
+}
+
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] textarea,
+[data-bs-theme="dark"] select {
+    background-color: #1f1f1f;
+    color: #fff;
+    border: 1px solid #333;
+}
+
+[data-bs-theme="dark"] .form-control:focus,
+[data-bs-theme="dark"] textarea:focus,
+[data-bs-theme="dark"] select:focus {
+    background-color: #262626;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.25);
+}
+
+[data-bs-theme="dark"] .form-control::placeholder,
+[data-bs-theme="dark"] textarea::placeholder {
+    color: #bfbfbf;
+}
+
+/* =====================
+   Checkout responsivo
+   ===================== */
+.qty-input {
+    width: 64px;
+}
+
+@media (max-width: 768px) {
+    .checkout-row .item-name {
+        font-size: 0.95rem;
+        line-height: 1.2;
+    }
+
+    .qty-input {
+        width: 48px !important;
+    }
+
+    .qty-btn {
+        width: 38px;
+        padding: 6px 10px;
+    }
+
+    .checkout-row small.text-muted {
+        display: block;
+    }
+}

@@ -1,0 +1,82 @@
+@model AlphaEssence.Domain.Entities.Banner
+
+@{
+    ViewData["Title"] = "Editar Banner";
+}
+
+<div class="container py-4">
+    <h2>Editar Banner</h2>
+    <hr />
+    <div class="row">
+        <div class="col-md-8">
+            <form asp-action="Edit" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="DesktopImageUrl" />
+                <input type="hidden" asp-for="MobileImageUrl" />
+
+                <div class="mb-3">
+                    <label asp-for="Titulo" class="form-label">Título</label>
+                    <input asp-for="Titulo" class="form-control" />
+                    <span asp-validation-for="Titulo" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Imagem Desktop (Opcional se manter a atual)</label>
+                    <div class="mb-2">
+                        <img src="@Model.DesktopImageUrl" alt="Atual" class="img-thumbnail" style="max-height: 100px;">
+                    </div>
+                    <input type="file" name="desktopFile" class="form-control" accept="image/*" onchange="validateImage(this, 1700, 500)">
+                    <div class="form-text">Tamanho obrigatório: 1700x500 pixels. Deixe vazio para manter a atual.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Imagem Mobile (Opcional se manter a atual)</label>
+                    <div class="mb-2">
+                        <img src="@Model.MobileImageUrl" alt="Atual" class="img-thumbnail" style="max-height: 100px;">
+                    </div>
+                    <input type="file" name="mobileFile" class="form-control" accept="image/*" onchange="validateImage(this, 940, 788)">
+                    <div class="form-text">Tamanho obrigatório: 940x788 pixels. Deixe vazio para manter a atual.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Ordem" class="form-label">Ordem</label>
+                    <input asp-for="Ordem" class="form-control" />
+                    <span asp-validation-for="Ordem" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input class="form-check-input" asp-for="Ativo" />
+                    <label class="form-check-label" asp-for="Ativo">Ativo</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Salvar" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        function validateImage(input, reqW, reqH) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    var img = new Image();
+                    img.onload = function () {
+                        if (this.width !== reqW || this.height !== reqH) {
+                            alert('Dimensões incorretas! A imagem deve ter exatamente ' + reqW + 'x' + reqH + ' pixels.\nSua imagem tem: ' + this.width + 'x' + this.height);
+                            input.value = "";
+                        }
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+}

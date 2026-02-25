@@ -1,0 +1,22 @@
+name                                                                                                                            
+--------------------------------------------------------------------------------------------------------------------------------
+__EFMigrationsHistory                                                                                                           
+AspNetRoleClaims                                                                                                                
+AspNetRoles                                                                                                                     
+AspNetUserClaims                                                                                                                
+AspNetUserLogins                                                                                                                
+AspNetUserRoles                                                                                                                 
+AspNetUsers                                                                                                                     
+AspNetUserTokens                                                                                                                
+AuditLogs                                                                                                                       
+Categorias                                                                                                                      
+Cupons                                                                                                                          
+GlobalSettings                                                                                                                  
+Marcas                                                                                                                          
+PedidoItens                                                                                                                     
+Pedidos                                                                                                                         
+PermissionSettings                                                                                                              
+ProdutoImagens                                                                                                                  
+Suplementos                                                                                                                     
+
+(18 rows affected)

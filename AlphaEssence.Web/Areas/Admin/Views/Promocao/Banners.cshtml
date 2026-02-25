@@ -1,0 +1,76 @@
+@model AlphaEssence.Web.Models.HomeBannerSettings
+@{
+    ViewData["Title"] = "Banners e campanhas";
+}
+<div class="container py-4">
+    <h2 class="mb-3">Banners e campanhas</h2>
+    <p class="text-muted">Configurar promoções na home.</p>
+
+    @if (TempData["Ok"] != null)
+    {
+        <div class="alert alert-success">@TempData["Ok"]</div>
+    }
+    @if (TempData["Erro"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Erro"]</div>
+    }
+
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Banner principal da Home</h5>
+                    <form asp-action="SalvarBanner" method="post" class="row g-2">
+                        <div class="col-12 form-check mb-2">
+                            <input name="Enabled" type="checkbox" class="form-check-input" @(Model.Enabled ? "checked" : null) />
+                            <label class="form-check-label">Ativar banner</label>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Título</label>
+                            <input name="Title" class="form-control" value="@Model.Title" placeholder="Ex.: Black Friday até 50% OFF" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">URL da Imagem</label>
+                            <input name="ImageUrl" class="form-control" value="@Model.ImageUrl" placeholder="/img/banners/blackfriday.png" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Link de destino</label>
+                            <input name="LinkUrl" class="form-control" value="@Model.LinkUrl" placeholder="/Home/Catalogo" />
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">Salvar</button>
+                            @Html.AntiForgeryToken()
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Pré-visualização</h6>
+                    <div class="border p-3" style="min-height:160px; background:#f8f9fa">
+                        @if (Model.Enabled)
+                        {
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="@Model.ImageUrl" asp-append-version="true" alt="banner" style="width:140px;height:auto;object-fit:contain;" loading="lazy" />
+                                <div>
+                                    <div class="fw-semibold">@Model.Title</div>
+                                    <small class="text-muted">Link: @Model.LinkUrl</small>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-muted">Banner desativado</div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a href="/painel" class="btn btn-outline-secondary">Voltar</a>
+    </div>
+</div>

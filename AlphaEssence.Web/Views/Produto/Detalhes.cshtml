@@ -1,0 +1,400 @@
+@model AlphaEssence.Domain.Entities.Produto
+@{
+    ViewData["Title"] = Model.Nome;
+    var defaultVariation = Model.Variacoes?.FirstOrDefault();
+    
+    // Logic to select images: DB images > Legacy URL
+    var dbImages = Model.ImagensDb?.Select(img => Url.Content($"/ProdutoImagem/GetImagem/{img.Id}")).ToList() ?? new List<string>();
+    var legacyImages = (string.IsNullOrWhiteSpace(Model.ImagemUrl) ? new List<string>() : 
+        Model.ImagemUrl.Split(new[] { '\r', '\n', '|' }, StringSplitOptions.RemoveEmptyEntries)
+        .Select(rawPath => {
+            if (rawPath.StartsWith("data:") || rawPath.StartsWith("http")) return rawPath;
+            return rawPath.StartsWith("~") ? Url.Content(rawPath) : (rawPath.StartsWith("/") ? Url.Content("~" + rawPath) : Url.Content("~/img/" + rawPath));
+        }).ToList());
+    
+    var defaultImages = (defaultVariation?.Imagens?.Any(x => !string.IsNullOrWhiteSpace(x)) == true)
+        ? defaultVariation.Imagens.Where(x => !string.IsNullOrWhiteSpace(x)).ToList()
+        : (dbImages.Any() ? dbImages : legacyImages);
+
+    var defaultMainImage = defaultImages.FirstOrDefault() ?? "/img/placeholder.png";
+    var hasVariations = Model.Variacoes?.Any() == true;
+}
+
+<div class="container my-4 details-container">
+    <div class="row g-4">
+        <!-- Benefícios -->
+        <div class="col-lg-3">
+            <div class="benefits-panel p-3">
+                <h6 class="mb-3">Benefícios</h6>
+                @if (Model.Beneficios != null && Model.Beneficios.Any())
+                {
+                    <ul class="list-unstyled benefits-list">
+                        @foreach (var b in Model.Beneficios)
+                        {
+                            <li class="benefit-item-sm"><i class="bi bi-check-circle"></i> @b</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted">Sem benefícios cadastrados.</p>
+                }
+            </div>
+        </div>
+
+        <!-- Galeria -->
+        <div class="col-lg-5">
+            <div class="image-panel p-3 bg-dark-subtle image-wrapper position-relative">
+                <button type="button" class="img-nav-btn prev" aria-label="Imagem anterior"><i class="bi bi-chevron-left"></i></button>
+                <img id="mainImage" src="@defaultMainImage" alt="@Model.Nome" class="img-fluid main-product-img" loading="lazy" />
+                <button type="button" class="img-nav-btn next" aria-label="Próxima imagem"><i class="bi bi-chevron-right"></i></button>
+            </div>
+
+            <div id="thumbsContainer" class="thumbs d-flex gap-2 mt-3 justify-content-center">
+                @foreach (var img in defaultImages)
+                {
+                    <img src="@img" alt="thumb" class="thumb @(img == defaultMainImage ? "active" : "")" loading="lazy" />
+                }
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Descricao))
+            {
+                <p class="mt-3 text-muted">@Model.Descricao</p>
+            }
+        </div>
+
+        <!-- Compra / Variações -->
+        <div class="col-lg-4">
+            <div class="buy-box p-3">
+                <h2 class="mb-2">@Model.Nome</h2>
+                @{
+                    var specList = ViewBag.Specs as IEnumerable<KeyValuePair<string, string>>;
+                    var categoriaSpec = specList?.FirstOrDefault(kv => kv.Key == "Categoria").Value;
+                    var categoria = !string.IsNullOrWhiteSpace(categoriaSpec)
+                        ? categoriaSpec
+                        : (!string.IsNullOrWhiteSpace(Model.Categoria) ? Model.Categoria : "Produto");
+                }
+                <div class="d-flex gap-2 mb-2 align-items-center flex-wrap">
+                    <a asp-controller="Produto" asp-action="Categoria" asp-route-categoria="@categoria" class="badge bg-secondary text-decoration-none">
+                        @categoria
+                    </a>
+                </div>
+
+                <div class="product-rating mb-2">
+                    @for (int i = 0; i < 5; i++)
+                    {
+                        if (i < Model.Avaliacao)
+                        {
+                            <i class="fas fa-star text-warning"></i>
+                        }
+                        else
+                        {
+                            <i class="far fa-star text-muted"></i>
+                        }
+                    }
+                </div>
+
+                <div class="price-line mb-3">
+                    @{ 
+                        decimal precoOriginal = Model.Preco; 
+                        decimal precoFinal = Model.PrecoPix; 
+                        var textoParcelas = string.IsNullOrWhiteSpace(Model.TextoParcelas) ? null : Model.TextoParcelas; 
+                    }
+                    <span class="text-muted text-decoration-line-through">R$ @precoOriginal.ToString("F2")</span>
+                    <span class="price">R$ @precoFinal.ToString("F2") <small class="text-success">à vista</small></span>
+                    @if (!string.IsNullOrWhiteSpace(textoParcelas)) { <span class="pix-line installments">@textoParcelas</span> }
+                    <a href="#formas-pagamento" class="d-inline-block mt-1 link-payment">Mais formas de pagamento</a>
+                </div>
+
+                <div class="mb-3">
+                    <button type="button" class="btn btn-sm cashback-pill">Receba 4% de cashback</button>
+                </div>
+
+                @if (hasVariations)
+                {
+                    <div class="mb-3">
+                        <label class="form-label mb-1">Sabor 1: <span id="selectedVariationName">@defaultVariation?.Nome</span></label>
+                        <div class="variant-pills d-flex flex-wrap gap-2">
+                            @foreach (var v in (Model.Variacoes ?? new List<AlphaEssence.Domain.Entities.ProdutoVariacao>()))
+                            {
+                                var imgsData = string.Join("|", v.Imagens ?? new List<string>());
+                                <button type="button" class="variant-pill @(v.Nome == defaultVariation?.Nome ? "active" : "")" data-variation="@v.Nome" data-images="@imgsData">@v.Nome</button>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <form id="addToCartForm" asp-controller="Carrinho" asp-action="Adicionar" method="post">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="input-group" style="width: 160px;">
+                            <button class="btn btn-outline-secondary qty-btn" type="button" id="btnDecrease" aria-label="Diminuir quantidade"><i class="bi bi-dash"></i></button>
+                            <input type="number" id="quantidade" name="quantidade" class="form-control text-center" value="1" min="1">
+                            <button class="btn btn-outline-secondary qty-btn" type="button" id="btnIncrease" aria-label="Aumentar quantidade"><i class="bi bi-plus"></i></button>
+                        </div>
+                    </div>
+                    <input type="hidden" name="produtoId" value="@Model.Id" />
+                    <button type="submit" class="btn btn-brand w-100 mt-3">Adicionar ao Carrinho</button>
+                </form>
+                
+
+                <div class="frete-box mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-semibold">Calcular o frete</span>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" class="form-control frete-input" id="cepInput" placeholder="00000-000" aria-label="CEP">
+                        <button class="btn btn-outline-secondary" id="btnCalcularFrete">Calcular</button>
+                    </div>
+                    <small id="freteResultado" class="text-muted d-block mt-2"></small>
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-semibold">Política de Frete Grátis</span>
+                        <i class="bi bi-info-circle"></i>
+                    </div>
+                    <hr class="my-2" />
+                    <div class="d-flex gap-3 align-items-center payment-icons">
+                        <i class="bi bi-google"></i>
+                        <i class="bi bi-shield-lock"></i>
+                        <i class="bi bi-credit-card"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Interações da galeria
+  const mainImage = document.getElementById('mainImage');
+  const thumbsContainer = document.getElementById('thumbsContainer');
+  const selectedVarLabel = document.getElementById('selectedVariationName');
+  const pills = document.querySelectorAll('.variant-pill');
+  const prevBtn = document.querySelector('.img-nav-btn.prev');
+  const nextBtn = document.querySelector('.img-nav-btn.next');
+
+  let currentImages = [];
+  let currentIndex = 0;
+
+  function renderThumbs(images) {
+    if (!thumbsContainer) return;
+    thumbsContainer.innerHTML = '';
+    images.forEach((src, idx) => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.className = 'thumb' + (idx === 0 ? ' active' : '');
+      img.alt = 'thumb';
+      img.addEventListener('click', () => {
+        document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+        img.classList.add('active');
+        currentIndex = idx;
+        if (mainImage) mainImage.src = src;
+      });
+      thumbsContainer.appendChild(img);
+    });
+  }
+
+  function syncActiveThumb() {
+    if (!thumbsContainer) return;
+    const thumbs = thumbsContainer.querySelectorAll('.thumb');
+    thumbs.forEach(t => t.classList.remove('active'));
+    const active = thumbs[currentIndex];
+    if (active) active.classList.add('active');
+  }
+
+  function updateMainFromIndex() {
+    if (!currentImages.length || !mainImage) return;
+    mainImage.src = currentImages[currentIndex];
+    syncActiveThumb();
+  }
+
+  // Bind inicial para thumbs renderizados via Razor
+  if (thumbsContainer) {
+    thumbsContainer.querySelectorAll('.thumb').forEach(t => {
+      t.addEventListener('click', () => {
+        thumbsContainer.querySelectorAll('.thumb').forEach(el => el.classList.remove('active'));
+        t.classList.add('active');
+        if (mainImage) mainImage.src = t.src;
+        currentImages = Array.from(thumbsContainer.querySelectorAll('.thumb')).map(el => el.src);
+        currentIndex = currentImages.indexOf(t.src);
+      });
+    });
+    // Inicializa vetor de imagens e índice ativo
+    currentImages = Array.from(thumbsContainer.querySelectorAll('.thumb')).map(el => el.src);
+    const firstActive = thumbsContainer.querySelector('.thumb.active');
+    currentIndex = firstActive ? currentImages.indexOf(firstActive.src) : 0;
+  }
+
+  // Troca de variação
+  pills.forEach(btn => {
+    btn.addEventListener('click', () => {
+      pills.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const images = (btn.dataset.images || '').split('|').filter(Boolean);
+      if (selectedVarLabel) selectedVarLabel.textContent = btn.dataset.variation || '';
+      if (images.length > 0) {
+        if (mainImage) mainImage.src = images[0];
+        renderThumbs(images);
+        currentImages = images;
+        currentIndex = 0;
+      }
+    });
+  });
+
+  // Navegação por botões ao lado da imagem
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (!currentImages.length) return;
+      currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+      updateMainFromIndex();
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (!currentImages.length) return;
+      currentIndex = (currentIndex + 1) % currentImages.length;
+      updateMainFromIndex();
+    });
+  }
+
+  const qtyInput = document.getElementById('quantidade');
+  const decBtn = document.getElementById('btnDecrease');
+  const incBtn = document.getElementById('btnIncrease');
+  if (qtyInput && decBtn && incBtn) {
+    decBtn.addEventListener('click', () => {
+      const val = Math.max(1, parseInt(qtyInput.value || '1', 10) - 1);
+      qtyInput.value = val;
+    });
+    incBtn.addEventListener('click', () => {
+      const val = Math.max(1, parseInt(qtyInput.value || '1', 10) + 1);
+      qtyInput.value = val;
+    });
+    // Sanitiza para inteiro positivo
+    qtyInput.addEventListener('input', () => {
+      let v = (qtyInput.value || '').replace(/[^0-9]/g, '');
+      if (v === '' || v === '0') v = '1';
+      qtyInput.value = v;
+    });
+    qtyInput.addEventListener('blur', () => {
+      let v = (qtyInput.value || '').replace(/[^0-9]/g, '');
+      if (v === '' || v === '0') v = '1';
+      qtyInput.value = v;
+    });
+  }
+
+  // Intercepta envio para abrir mini carrinho lateral
+  const addForm = document.getElementById('addToCartForm');
+  if (addForm) {
+    addForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      const formData = new URLSearchParams();
+      formData.append('produtoId', '@Model.Id');
+      formData.append('quantidade', document.getElementById('quantidade')?.value || '1');
+      fetch('/Carrinho/AdicionarAjax', {
+        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: formData.toString()
+      }).then(r => r.json()).then(d => {
+        if (d && d.ok) {
+          if (window.renderMiniCart) window.renderMiniCart(d);
+          const badge = document.getElementById('cart-count');
+          if (badge) badge.textContent = d.itemCount;
+        }
+      });
+    });
+  }
+
+  // Cálculo de frete (mock)
+  const cepInput = document.getElementById('cepInput');
+  const freteBtn = document.getElementById('btnCalcularFrete');
+  const freteRes = document.getElementById('freteResultado');
+  if (freteBtn) {
+    freteBtn.addEventListener('click', () => {
+      const cep = (cepInput?.value || '').trim();
+      if (!cep || !/^\d{5}-?\d{3}$/.test(cep)) {
+        freteRes.textContent = 'Informe um CEP válido.';
+        freteRes.classList.remove('text-success');
+        freteRes.classList.add('text-danger');
+        return;
+      }
+      freteRes.classList.remove('text-danger');
+      freteRes.classList.add('text-success');
+      freteRes.textContent = 'Entrega estimada: 2–5 dias úteis';
+    });
+  }
+});
+</script>
+
+@{
+    var specs = ViewBag.Specs as List<KeyValuePair<string, string>>;
+    var relacionados = ViewBag.Relacionados as IEnumerable<AlphaEssence.Domain.Entities.Produto>;
+}
+
+<!-- Especificações detalhadas -->
+<div class="container my-4">
+    <div class="row">
+        <div class="col-12">
+            <h5 class="mb-3">Especificações do produto</h5>
+            @if (specs != null && specs.Any())
+            {
+                <table class="table table-sm specs-table">
+                    <tbody>
+                        @foreach (var kv in specs)
+                        {
+                            <tr>
+                                <th style="width:220px">@kv.Key</th>
+                                <td>@kv.Value</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted">Sem especificações adicionais.</p>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Produtos relacionados -->
+@if (relacionados != null && relacionados.Any())
+{
+    <div class="container my-4 related-section">
+        <h5 class="mb-3">Produtos relacionados</h5>
+        <div class="row">
+            @foreach (var p in relacionados)
+            {
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="card h-100 shadow-sm product-card-light">
+                        <button type="button" class="product-fav" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
+                        @{
+                            var rawPath = p.ImagemUrl?.Split(new[] { '\r', '\n', '|' }, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "";
+                            var relatedImg = "/img/placeholder.png";
+                            if (p.ImagensDb != null && p.ImagensDb.Any()) {
+                                relatedImg = Url.Content($"/ProdutoImagem/GetImagem/{p.ImagensDb.First().Id}");
+                            } else if (!string.IsNullOrWhiteSpace(rawPath)) {
+                                if (rawPath.StartsWith("data:") || rawPath.StartsWith("http")) {
+                                    relatedImg = rawPath;
+                                } else {
+                                    relatedImg = rawPath.StartsWith("~") ? Url.Content(rawPath) : (rawPath.StartsWith("/") ? Url.Content("~" + rawPath) : Url.Content("~/img/" + rawPath));
+                                }
+                            }
+                        }
+                        <img src="@relatedImg" class="card-img-top" alt="@p.Nome" style="height: 180px; object-fit: contain;" loading="lazy">
+                        <div class="card-body d-flex flex-column text-center">
+                            <h6 class="product-title">@p.Nome</h6>
+                            <div class="product-price mb-2">
+                                <span class="price-original text-decoration-line-through">R$ @p.Preco.ToString("F2")</span><br />
+                                @if (!string.IsNullOrWhiteSpace(p.TextoParcelas)) { <small class="installments">@p.TextoParcelas</small><br /> }
+                                <strong class="price-pix">R$ @p.PrecoPix.ToString("F2")</strong><br />
+                                <small class="price-pix-label">à vista no PIX</small>
+                            </div>
+    <a asp-controller="Produto" asp-action="Detalhes" asp-route-id="@p.Id" class="btn-product-green mt-auto">VER PRODUTO</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}

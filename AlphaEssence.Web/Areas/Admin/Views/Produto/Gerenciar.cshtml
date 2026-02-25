@@ -1,0 +1,91 @@
+@model IEnumerable<AlphaEssence.Domain.Entities.Produto>
+@{
+    ViewData["Title"] = "Produtos";
+}
+<div class="container py-4">
+    <h2 class="mb-3">Gestão de Produtos</h2>
+    <p class="text-muted">Cadastrar, editar e remover produtos.</p>
+
+    <div class="alert alert-info">Protótipo inicial — em construção.</div>
+
+    @if (TempData["Ok"] != null)
+    {
+        <div class="alert alert-success">@TempData["Ok"]</div>
+    }
+
+    <div class="row my-3 align-items-center g-2">
+        <div class="col-12 col-sm">
+            <h5 class="m-0">Catálogo</h5>
+        </div>
+        <div class="col-12 col-sm-auto text-sm-end">
+            <a asp-action="Criar" class="btn btn-primary w-100 w-sm-auto">Cadastrar novo produto</a>
+        </div>
+    </div>
+
+    <div class="card border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Imagem</th>
+                    <th>Nome</th>
+                    <th class="d-none d-lg-table-cell">Categoria</th>
+                    <th class="d-none d-lg-table-cell">Preço</th>
+                    <th class="d-none d-lg-table-cell">Preço Pix</th>
+                    <th>Estoque</th>
+
+                    <th class="text-center text-lg-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>@p.Id</td>
+                        <td>
+                            @{
+                                var imgUrl = "/img/placeholder.png";
+                                if (p.ImagensDb != null && p.ImagensDb.Any())
+                                {
+                                    imgUrl = $"/ProdutoImagem/GetImagem/{p.ImagensDb.First().Id}";
+                                }
+                                else if (!string.IsNullOrEmpty(p.ImagemUrl))
+                                {
+                                     imgUrl = p.ImagemUrl;
+                                }
+                            }
+                            <img src="@imgUrl" alt="img" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;" />
+                        </td>
+                        <td>@p.Nome</td>
+                        <td class="d-none d-lg-table-cell">@(string.IsNullOrWhiteSpace(p.Categoria) ? "—" : p.Categoria)</td>
+                        <td class="d-none d-lg-table-cell">R$ @p.Preco.ToString("F2")</td>
+                        <td class="d-none d-lg-table-cell">R$ @p.PrecoPix.ToString("F2")</td>
+                        <td>
+                            @if(p.Estoque < 10)
+                            {
+                                <span class="text-danger fw-bold">@p.Estoque</span>
+                            }
+                            else
+                            {
+                                <span class="text-success">@p.Estoque</span>
+                            }
+                        </td>
+
+                        <td class="text-center text-lg-end">
+                            <a asp-action="Editar" asp-route-id="@p.Id" class="btn btn-sm btn-outline-info me-2">Editar</a>
+                            <a asp-action="Remover" asp-route-id="@p.Id" class="btn btn-sm btn-outline-danger">Remover</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a asp-area="Admin" asp-controller="Painel" asp-action="Index" class="btn btn-outline-secondary">Voltar ao Painel</a>
+    </div>
+</div>

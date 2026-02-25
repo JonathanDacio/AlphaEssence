@@ -1,0 +1,129 @@
+@model AlphaEssence.Web.Models.ProdutoCrudVm
+@{
+    ViewData["Title"] = "Cadastrar Produto";
+}
+<div class="container py-4">
+    <h2 class="mb-3">Cadastrar Produto</h2>
+    <p class="text-muted">Preencha os dados do produto.</p>
+
+    <div class="card">
+        <div class="card-body">
+            <form asp-action="Criar" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="row g-3">
+                    <div class="col-12 col-lg-6">
+                        <label class="form-label">Nome</label>
+                        <input asp-for="Nome" type="text" class="form-control" placeholder="Ex.: Whey Protein" />
+                        <span asp-validation-for="Nome" class="text-danger"></span>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <label class="form-label">Categoria</label>
+                        <select asp-for="Categoria" asp-items="Model.ListaCategorias" class="form-select">
+                            <option value="">Selecione...</option>
+                        </select>
+                        <span asp-validation-for="Categoria" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Imagens (Upload)</label>
+                        <input asp-for="ImagensUpload" type="file" class="form-control" multiple accept="image/*" />
+                        <small class="text-muted">Selecione uma ou mais imagens para o produto.</small>
+                        <span asp-validation-for="ImagensUpload" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <label class="form-label">Preço</label>
+                        <input asp-for="Preco" type="text" class="form-control" placeholder="0,00" />
+                        <span asp-validation-for="Preco" class="text-danger"></span>
+                    </div>
+                    <div class="col-6 col-sm-3 col-lg-2">
+                        <label class="form-label">Parcelas</label>
+                        <input id="ParcelasQtd" type="number" min="1" max="12" value="3" class="form-control" />
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <label class="form-label">Preço Pix</label>
+                        <input asp-for="PrecoPix" type="text" class="form-control" placeholder="0,00" />
+                        <span asp-validation-for="PrecoPix" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <label class="form-label">Custo (para cálculo de lucro)</label>
+                        <input asp-for="Custo" type="text" class="form-control" placeholder="0,00" />
+                        <span asp-validation-for="Custo" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <label class="form-label">Estoque</label>
+                        <input asp-for="Estoque" type="number" class="form-control" />
+                        <span asp-validation-for="Estoque" class="text-danger"></span>
+                    </div>
+                    
+                    <input asp-for="TextoParcelas" type="hidden" />
+
+                    <div class="col-12">
+                        <label class="form-label">Descrição</label>
+                        <textarea asp-for="Descricao" class="form-control" rows="4" placeholder="Detalhes do produto"></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Benefícios (Separar por vírgula)</label>
+                        <textarea asp-for="BeneficiosInput" class="form-control" rows="2" placeholder="Ex: Orgânico, Sem Glúten, Vegano"></textarea>
+                    </div>
+
+                </div>
+                <div class="mt-3 d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-success">Salvar</button>
+                    <a asp-action="Gerenciar" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        (function(){
+            // --- Lógica de Parcelas ---
+            function formatMoney(v){
+                if(!isFinite(v)) return '0,00';
+                return Number(v).toFixed(2).replace('.', ',');
+            }
+            const preco = document.querySelector('[name="Preco"]');
+            const parcelas = document.getElementById('ParcelasQtd');
+            const textoParcelas = document.querySelector('[name="TextoParcelas"]');
+
+            function updateParcelas(){
+                const p = parseFloat((preco.value||'').replace(',', '.')) || 0;
+                const q = Math.max(1, Math.min(12, parseInt(parcelas.value||'3',10)||3));
+                const val = q ? (p / q) : 0;
+                textoParcelas.value = `Até ${q}x de R$ ${formatMoney(val)}`;
+            }
+            
+            // --- Máscara de Moeda (Preco / PrecoPix) ---
+            function applyMoneyMask(el) {
+                el.addEventListener('blur', () => {
+                   let v = el.value.trim();
+                   if (!v) return;
+                   // Se for apenas numeros (ex: "22"), adiciona ",00"
+                   if (/^\d+$/.test(v)) {
+                       el.value = v + ",00";
+                   } 
+                   // Se for numero com virgula e 1 casa (ex: "22,5"), adiciona "0"
+                   else if (/^\d+,\d$/.test(v)) {
+                       el.value = v + "0";
+                   }
+                   // Garante que o evento change dispare para atualizar parcelas
+                   el.dispatchEvent(new Event('change'));
+                });
+            }
+            if (preco) applyMoneyMask(preco);
+            const precoPix = document.querySelector('[name="PrecoPix"]');
+            if (precoPix) applyMoneyMask(precoPix);
+            const custo = document.querySelector('[name="Custo"]');
+            if (custo) applyMoneyMask(custo);
+
+            ['input','change'].forEach(ev=>{
+                if(preco) preco.addEventListener(ev, updateParcelas);
+                if(parcelas) parcelas.addEventListener(ev, updateParcelas);
+            });
+            updateParcelas();
+        })();
+    </script>
+</div>

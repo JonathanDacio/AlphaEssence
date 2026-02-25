@@ -1,0 +1,116 @@
+@model AlphaEssence.Web.Models.AdminDashboardVm
+@{
+    ViewData["Title"] = "Painel do Administrador";
+}
+<div class="container py-4">
+    <h2 class="mb-3">Administração do Sistema</h2>
+    <p class="text-muted">Acesso total às configurações e permissões.</p>
+
+    <div class="row g-3">
+        <!-- SEÇÃO ADMINISTRATIVA -->
+        <div class="col-12">
+            <h4 class="text-primary mb-3">Administração do Sistema</h4>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Gerenciar contas</h5>
+                <p class="card-text">Criar/editar/remover usuários e papéis.</p>
+                <a class="btn btn-primary" asp-area="Admin" asp-controller="Usuarios" asp-action="Contas">Abrir</a>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Permissões de acesso</h5>
+                <p class="card-text">Definir quem pode ver/editar.</p>
+                <a class="btn btn-outline-primary" asp-area="Admin" asp-controller="Usuarios" asp-action="Permissoes">Abrir</a>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Relatórios Financeiros</h5>
+                <p class="card-text">Visualizar gráficos de vendas, custos e lucros.</p>
+                <a class="btn btn-outline-primary" asp-area="Admin" asp-controller="Relatorios" asp-action="Financeiro">Abrir</a>
+            </div></div>
+        </div>
+        
+
+        <!-- SEÇÃO DE GESTÃO OPERACIONAL -->
+        <div class="col-12 mt-4">
+            <h4 class="text-primary mb-3">Gestão Operacional</h4>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Produtos</h5>
+                <p class="card-text">Cadastrar, editar e remover produtos.</p>
+                <a class="btn btn-primary" asp-area="Admin" asp-controller="Produto" asp-action="Gerenciar">Abrir</a>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Gestão de Estoque</h5>
+                <p class="card-text">Visualize e ajuste a quantidade de produtos.</p>
+                <a asp-area="Admin" asp-controller="Estoque" asp-action="Index" class="btn btn-outline-primary">Abrir</a>
+            </div></div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Cupons e promoções</h5>
+                <p class="card-text">Gerencie descontos e campanhas.</p>
+                <a class="btn btn-outline-primary" asp-area="Admin" asp-controller="Promocao" asp-action="Index">Abrir</a>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Usuários do sistema</h5>
+                <p class="card-text">Visualizar usuários e perfis.</p>
+                <a class="btn btn-outline-primary" asp-area="Admin" asp-controller="Usuarios" asp-action="Contas">Abrir</a>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Cadastrar novo produto</h5>
+                <p class="card-text">Adicionar novo produto ao catálogo.</p>
+                <a class="btn btn-outline-primary" asp-area="Admin" asp-controller="Produto" asp-action="Criar">Abrir</a>
+            </div></div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Banners Principais</h5>
+                <p class="card-text">Gerenciar carrossel da Home (Desktop/Mobile).</p>
+                <a asp-area="Admin" asp-controller="Banners" asp-action="Index" class="btn btn-outline-primary">Abrir</a>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Categorias</h5>
+                <p class="card-text">Criar, editar e excluir categorias de produtos.</p>
+                <a asp-area="Admin" asp-controller="Categoria" asp-action="Index" class="btn btn-outline-primary">Abrir</a>
+            </div></div>
+        </div>
+        
+        <!-- SEÇÃO DE USUÁRIO (INCLUSA) -->
+        <div class="col-12 mt-4">
+            <h4 class="text-primary mb-3">Minha Conta</h4>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Meu perfil</h5>
+                <p class="card-text">Editar dados pessoais, senha e endereços.</p>
+                <a asp-area="" asp-controller="Usuario" asp-action="Perfil" class="btn btn-outline-primary">Editar perfil</a>
+            </div></div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Histórico de pedidos</h5>
+                <p class="card-text">Revise compras anteriores e notas.</p>
+                <a asp-area="" asp-controller="Usuario" asp-action="Historico" class="btn btn-outline-primary">Ver histórico</a>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-area="" asp-controller="Home" asp-action="Logout" class="btn btn-danger">Sair</a>
+    </div>
+</div>

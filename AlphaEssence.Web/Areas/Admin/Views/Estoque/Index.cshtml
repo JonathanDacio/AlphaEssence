@@ -1,0 +1,84 @@
+@model List<AlphaEssence.Web.Models.EstoqueVm>
+@{
+    ViewData["Title"] = "Gestão de Estoque";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Gestão de Estoque</h2>
+            <p class="text-muted mb-0">Visualize e atualize a quantidade de produtos.</p>
+        </div>
+        <div>
+            <a asp-area="Admin" asp-controller="Painel" asp-action="Index" class="btn btn-outline-secondary">Voltar ao Painel</a>
+        </div>
+    </div>
+
+    @if (TempData["Ok"] != null)
+    {
+        <div class="alert alert-success">@TempData["Ok"]</div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th style="width: 80px;">Imagem</th>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th class="text-center" style="width: 200px;">Estoque Atual</th>
+                            <th class="text-end">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <img src="@item.ImagemUrl" alt="@item.Nome" 
+                                         class="rounded" style="width: 50px; height: 50px; object-fit: contain;">
+                                </td>
+                                <td>
+                                    <div class="fw-bold">@item.Nome</div>
+                                    <div class="small text-muted">R$ @item.Preco.ToString("F2")</div>
+                                </td>
+                                <td><span class="badge bg-secondary">@item.Categoria</span></td>
+                                <td>
+                                    <form asp-action="Atualizar" method="post" class="d-flex gap-2 justify-content-center">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <div class="input-group input-group-sm" style="max-width: 140px;">
+                                            <button class="btn btn-outline-secondary" type="button" onclick="adjustStock(this, -1)">-</button>
+                                            <input type="number" name="novaQuantidade" value="@item.Estoque" 
+                                                   class="form-control text-center stock-input" min="0" />
+                                            <button class="btn btn-outline-secondary" type="button" onclick="adjustStock(this, 1)">+</button>
+                                        </div>
+                                        <button type="submit" class="btn btn-sm btn-primary" title="Salvar">
+                                            <i class="bi bi-check-lg"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                                <td class="text-end">
+                                    <span class="badge @(item.Estoque > 10 ? "bg-success" : (item.Estoque > 0 ? "bg-warning" : "bg-danger"))">
+                                        @(item.Estoque > 0 ? "Em Estoque" : "Esgotado")
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function adjustStock(btn, amount) {
+        const input = btn.parentElement.querySelector('input.stock-input');
+        let val = parseInt(input.value) || 0;
+        val += amount;
+        if(val < 0) val = 0;
+        input.value = val;
+    }
+</script>

@@ -1,0 +1,31 @@
+@model AlphaEssence.Web.Models.RegisterVm
+@{
+    ViewData["Title"] = "Criar usuário";
+}
+<div class="container py-4">
+    <h2 class="mb-3">Criar usuário</h2>
+    <form asp-action="CriarConta" method="post">
+        <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input asp-for="Nome" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input asp-for="Email" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Senha</label>
+            <input asp-for="Password" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Papel</label>
+            <select asp-for="Role" class="form-select">
+                <option>Usuario</option>
+                <option>Gerente</option>
+                <option>Administrador</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a asp-action="Contas" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

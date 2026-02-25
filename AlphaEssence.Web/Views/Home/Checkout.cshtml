@@ -1,0 +1,187 @@
+@model AlphaEssence.Web.Models.CarrinhoViewModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container my-4">
+    @if (Model.Itens != null && Model.Itens.Any())
+    {
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row fw-semibold px-2 d-none d-md-flex">
+                            <div class="col-6">Produto</div>
+                            <div class="col-3 text-center">Quantidade</div>
+                            <div class="col-3 text-end">Preço</div>
+                        </div>
+                        <hr />
+                        @foreach (var item in Model.Itens)
+                        {
+                            <div class="row align-items-center py-3 px-2 checkout-row" data-id="@item.ProdutoId" style="border-bottom:1px solid var(--bs-border-color)">
+                                <div class="col-12 col-md-6 d-flex align-items-center gap-2">
+                                    <img src="@item.ImagemUrl" style="width:72px;height:72px;object-fit:cover;" class="rounded" loading="lazy" onerror="this.onerror=null; this.src='https://via.placeholder.com/72?text=+';" />
+                                    <div>
+                                        <div class="fw-semibold item-name">@item.Nome</div>
+                                        <small class="text-muted">Produto fornecido e entregue por Alpha Essence</small>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3 text-start text-md-center mt-2 mt-md-0">
+                                    <div class="d-inline-flex align-items-center gap-2">
+                                        <button class="btn btn-sm btn-outline-secondary qty-btn" data-action="dec" data-id="@item.ProdutoId">-</button>
+                                        <input class="form-control form-control-sm qty-input" value="@item.Quantidade" data-id="@item.ProdutoId" />
+                                        <button class="btn btn-sm btn-outline-secondary qty-btn" data-action="inc" data-id="@item.ProdutoId">+</button>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3 text-end mt-2 mt-md-0">
+                                    <div>R$ @item.PrecoUnitario.ToString("F2")</div>
+                                    <small class="text-muted">Subtotal: R$ <span class="item-subtotal" data-id="@item.ProdutoId">@item.Subtotal.ToString("F2")</span></small>
+                                    <button class="btn btn-link text-danger p-0 remove-btn" data-id="@item.ProdutoId" title="Remover">✕</button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+            </div>
+
+                <div class="col-lg-4">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h6 class="mb-3">Cupom de Desconto</h6>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="cupomInput" placeholder="Código">
+                            <button class="btn btn-brand" id="applyCupomBtn">Adicionar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <span>Subtotal</span>
+                            <strong>R$ <span id="checkoutSubtotal">@Model.Subtotal.ToString("F2")</span></strong>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Frete</span>
+                            <strong>R$ <span id="checkoutFrete">@Model.Frete.ToString("F2")</span></strong>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Desconto</span>
+                            <strong>R$ <span id="checkoutDesconto">@Model.Desconto.ToString("F2")</span></strong>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between">
+                            <span>Total</span>
+                            <strong>R$ <span id="checkoutTotal">@Model.Total.ToString("F2")</span></strong>
+                        </div>
+                        <div class="d-grid mt-3">
+                            <a class="btn btn-brand" href="/Home/Pagamento">Continuar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">Seu carrinho está vazio.</div>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Ver produtos</a>
+    }
+</div>
+
+<script>
+    (function () {
+        function atualizarQuantidade(produtoId, novaQtd) {
+            return fetch('/Carrinho/AtualizarQuantidade', {
+                method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `produtoId=${encodeURIComponent(produtoId)}&novaQuantidade=${encodeURIComponent(novaQtd)}`
+            }).then(r => r.json());
+        }
+        function removerItem(produtoId) {
+            return fetch('/Carrinho/Remover', {
+                method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `produtoId=${encodeURIComponent(produtoId)}`
+            }).then(r => r.json());
+        }
+        document.addEventListener('click', function (e) {
+            const btn = e.target.closest('.qty-btn');
+            if (btn) {
+                if (btn.dataset.busy === '1') return; btn.dataset.busy = '1'; setTimeout(() => { btn.dataset.busy = '0'; }, 150);
+                const id = btn.getAttribute('data-id');
+                const row = document.querySelector(`[data-id="${id}"]`);
+                const input = row ? row.querySelector('.qty-input') : null;
+                if (!input) return;
+                let qtd = parseInt((input.value || '1').replace(/[^0-9]/g, ''), 10);
+                qtd = btn.getAttribute('data-action') === 'inc' ? qtd + 1 : Math.max(1, qtd - 1);
+                input.value = qtd;
+                atualizarQuantidade(id, qtd).then(data => {
+                    const subEl = row.querySelector('.item-subtotal');
+                    if (subEl) subEl.textContent = data.subtotalItem;
+                    document.getElementById('checkoutSubtotal').textContent = data.subtotal;
+                    document.getElementById('checkoutTotal').textContent = data.total;
+                    
+                    const badge = document.getElementById('cart-count');
+                    if (badge) badge.textContent = data.itemCount;
+                });
+                return;
+            }
+            const rm = e.target.closest('.remove-btn');
+            if (rm) {
+                const id = rm.getAttribute('data-id');
+                removerItem(id).then(data => {
+                    const row = document.querySelector(`[data-id="${id}"]`);
+                    if (row) row.remove();
+                    document.getElementById('checkoutSubtotal').textContent = data.subtotal;
+                    document.getElementById('checkoutTotal').textContent = data.total;
+                    const badge = document.getElementById('cart-count');
+                    if (badge) badge.textContent = data.itemCount;
+                    const anyRows = document.querySelectorAll('[data-id]').length > 0;
+                    if (!anyRows) {
+                        const container = document.querySelector('.container.my-4');
+                        if (container) container.innerHTML = '<div class="alert alert-info">Seu carrinho está vazio.</div>';
+                    }
+                });
+            }
+        });
+
+        // Sanitiza entrada manual para evitar decimais/negativos
+        document.addEventListener('input', function (e) {
+            const inp = e.target.closest('.qty-input');
+            if (!inp) return;
+            let val = (inp.value || '').replace(/[^0-9]/g, '');
+            if (val === '' || val === '0') val = '1';
+            inp.value = val;
+        });
+        document.addEventListener('blur', function (e) {
+            const inp = e.target.closest('.qty-input');
+            if (!inp) return;
+            let val = (inp.value || '').replace(/[^0-9]/g, '');
+            if (val === '' || val === '0') val = '1';
+            inp.value = val;
+        }, true);
+        document.getElementById('applyCupomBtn')?.addEventListener('click', function () {
+            const cupom = document.getElementById('cupomInput').value.trim();
+            if(!cupom) return;
+            
+            fetch('/Carrinho/AplicarCupom', {
+                method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `cupom=${encodeURIComponent(cupom)}`
+            }).then(r => r.json()).then(data => {
+                if(data.success) {
+                    document.getElementById('checkoutDesconto').textContent = data.desconto;
+                    document.getElementById('checkoutTotal').textContent = data.total;
+                    // Optional: You could show a success message here if you want
+                    alert(data.message);
+                } else {
+                    document.getElementById('checkoutDesconto').textContent = '0,00';
+                    // Re-calculate total/subtotal from server if needed, or just warn user
+                    alert(data.message);
+                }
+            }).catch(err => {
+                 console.error(err);
+                 alert("Erro ao aplicar cupom. Tente novamente.");
+            });
+        });
+    })();
+</script>

@@ -1,0 +1,146 @@
+[21/02/2026 15:22:15] App built successfully. Services accessible.
+[21/02/2026 15:22:16] Starting app.Run()...
+[21/02/2026 15:35:34] App built successfully. Services accessible.
+[21/02/2026 15:35:34] Starting app.Run()...
+[21/02/2026 15:43:22] App built successfully. Services accessible.
+[21/02/2026 15:43:22] Starting app.Run()...
+[21/02/2026 15:47:39] App built successfully. Services accessible.
+[21/02/2026 15:47:39] Starting app.Run()...
+[21/02/2026 17:32:05] App built successfully. Services accessible.
+[21/02/2026 17:32:05] Starting app.Run()...
+[21/02/2026 17:39:35] App built successfully. Services accessible.
+[21/02/2026 17:39:35] Starting app.Run()...
+[21/02/2026 17:44:14] App built successfully. Services accessible.
+[21/02/2026 17:44:14] Starting app.Run()...
+[23/02/2026 14:08:09] App built successfully. Services accessible.
+[23/02/2026 14:08:09] Starting app.Run()...
+[23/02/2026 14:21:04] App built successfully. Services accessible.
+[23/02/2026 14:21:04] Starting app.Run()...
+[23/02/2026 14:24:34] App built successfully. Services accessible.
+[23/02/2026 14:24:34] Starting app.Run()...
+[23/02/2026 14:28:49] App built successfully. Services accessible.
+[23/02/2026 14:28:50] Starting app.Run()...
+[23/02/2026 14:32:06] App built successfully. Services accessible.
+[23/02/2026 14:32:06] Starting app.Run()...
+[23/02/2026 14:34:17] App built successfully. Services accessible.
+[23/02/2026 14:34:17] Starting app.Run()...
+[23/02/2026 14:38:53] App built successfully. Services accessible.
+[23/02/2026 14:38:53] Starting app.Run()...
+[23/02/2026 14:41:14] App built successfully. Services accessible.
+[23/02/2026 14:41:14] Starting app.Run()...
+[23/02/2026 14:43:37] App built successfully. Services accessible.
+[23/02/2026 14:43:37] Starting app.Run()...
+[23/02/2026 14:44:58] App built successfully. Services accessible.
+[23/02/2026 14:44:59] Starting app.Run()...
+[23/02/2026 14:48:16] App built successfully. Services accessible.
+[23/02/2026 14:48:16] Starting app.Run()...
+[23/02/2026 14:56:13] App built successfully. Services accessible.
+[23/02/2026 14:56:13] Starting app.Run()...
+[23/02/2026 15:07:04] App built successfully. Services accessible.
+[23/02/2026 15:07:04] Starting app.Run()...
+[23/02/2026 15:16:12] App built successfully. Services accessible.
+[23/02/2026 15:16:12] Starting app.Run()...
+[23/02/2026 15:35:53] App built successfully. Services accessible.
+[23/02/2026 15:35:53] Starting app.Run()...
+[23/02/2026 15:43:28] App built successfully. Services accessible.
+[23/02/2026 15:43:28] Starting app.Run()...
+[23/02/2026 15:51:04] App built successfully. Services accessible.
+[23/02/2026 15:51:04] Starting app.Run()...
+[23/02/2026 15:56:43] App built successfully. Services accessible.
+[23/02/2026 15:56:43] Starting app.Run()...
+[23/02/2026 16:03:43] App built successfully. Services accessible.
+[23/02/2026 16:03:43] Starting app.Run()...
+[25/02/2026 14:50:51] App built successfully. Services accessible.
+[25/02/2026 14:50:51] Starting app.Run()...
+[25/02/2026 15:06:44] App built successfully. Services accessible.
+[25/02/2026 15:06:44] Starting app.Run()...
+[25/02/2026 15:23:45] App built successfully. Services accessible.
+[25/02/2026 15:23:46] Starting app.Run()...
+[25/02/2026 15:29:13] App built successfully. Services accessible.
+[25/02/2026 15:29:13] Starting app.Run()...
+[25/02/2026 15:41:56] App built successfully. Services accessible.
+[25/02/2026 15:41:57] Starting app.Run()...
+[25/02/2026 15:51:23] App built successfully. Services accessible.
+[25/02/2026 15:51:23] Starting app.Run()...
+[25/02/2026 15:54:47] App built successfully. Services accessible.
+[25/02/2026 15:54:47] Starting app.Run()...
+[25/02/2026 16:03:12] App built successfully. Services accessible.
+[25/02/2026 16:03:12] Starting app.Run()...
+[25/02/2026 16:03:28] App built successfully. Services accessible.
+[25/02/2026 16:03:29] Starting app.Run()...
+[25/02/2026 16:03:29] app.Run() failed: System.IO.IOException: Failed to bind to address http://127.0.0.1:5169: address already in use.
+ ---> Microsoft.AspNetCore.Connections.AddressInUseException: Normalmente é permitida apenas uma utilização de cada endereço de soquete (protocolo/endereço de rede/porta).
+ ---> System.Net.Sockets.SocketException (10048): Normalmente é permitida apenas uma utilização de cada endereço de soquete (protocolo/endereço de rede/porta).
+   at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.LocalhostListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.EndpointsStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindAsync(ListenOptions[] listenOptions, AddressBindContext context, Func`2 useHttps, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__15_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Run(IHost host)
+   at Program.<Main>$(String[] args) in C:\Users\jonathan.dsantos6\source\repos\AlphaEssence\AlphaEssence.Web\Program.cs:line 238
+[25/02/2026 16:11:25] App built successfully. Services accessible.
+[25/02/2026 16:11:25] Starting app.Run()...
+[25/02/2026 16:11:25] app.Run() failed: System.IO.IOException: Failed to bind to address http://127.0.0.1:5169: address already in use.
+ ---> Microsoft.AspNetCore.Connections.AddressInUseException: Normalmente é permitida apenas uma utilização de cada endereço de soquete (protocolo/endereço de rede/porta).
+ ---> System.Net.Sockets.SocketException (10048): Normalmente é permitida apenas uma utilização de cada endereço de soquete (protocolo/endereço de rede/porta).
+   at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.LocalhostListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.EndpointsStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindAsync(ListenOptions[] listenOptions, AddressBindContext context, Func`2 useHttps, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__15_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Run(IHost host)
+   at Program.<Main>$(String[] args) in C:\Users\jonathan.dsantos6\source\repos\AlphaEssence\AlphaEssence.Web\Program.cs:line 238
+[25/02/2026 16:18:47] App built successfully. Services accessible.
+[25/02/2026 16:18:47] Starting app.Run()...
+[25/02/2026 16:25:16] App built successfully. Services accessible.
+[25/02/2026 16:25:16] Starting app.Run()...
+[25/02/2026 16:27:47] App built successfully. Services accessible.
+[25/02/2026 16:27:47] Starting app.Run()...
+[25/02/2026 16:31:56] App built successfully. Services accessible.
+[25/02/2026 16:31:56] Starting app.Run()...
+[25/02/2026 16:38:45] App built successfully. Services accessible.
+[25/02/2026 16:38:45] Starting app.Run()...
+[25/02/2026 16:48:46] App built successfully. Services accessible.
+[25/02/2026 16:48:46] Starting app.Run()...
+[25/02/2026 17:00:15] App built successfully. Services accessible.
+[25/02/2026 17:00:15] Starting app.Run()...

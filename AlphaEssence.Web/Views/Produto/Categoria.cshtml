@@ -1,0 +1,75 @@
+@model IEnumerable<AlphaEssence.Domain.Entities.Produto>
+
+@{
+    var categoria = ViewBag.CategoriaNome as string ?? "Produtos";
+    ViewData["Title"] = $"{categoria}";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">@categoria</h2>
+
+    <div class="row product-grid">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var produto in Model)
+            {
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="card h-100 shadow-sm product-card-light">
+
+                        <button type="button" class="product-fav" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
+
+                        @{
+                            var catImg = "/img/placeholder.png";
+                            if (produto.ImagensDb != null && produto.ImagensDb.Any())
+                            {
+                                catImg = $"/ProdutoImagem/GetImagem/{produto.ImagensDb.First().Id}";
+                            }
+                            else if (!string.IsNullOrEmpty(produto.ImagemUrl))
+                            {
+                                catImg = produto.ImagemUrl;
+                            }
+                        }
+                        <img src="@catImg" class="card-img-top" alt="@produto.Nome" style="height: 200px; object-fit: contain;" loading="lazy">
+
+                        <div class="card-body d-flex flex-column text-center">
+                            <h6 class="product-title">@produto.Nome</h6>
+                            @{
+                                var categoriaItem = !string.IsNullOrWhiteSpace(produto.Categoria) ? produto.Categoria : (ViewBag.CategoriaNome as string ?? "Produto");
+                            }
+                            <a asp-controller="Produto" asp-action="Categoria" asp-route-categoria="@categoriaItem" class="badge bg-secondary text-decoration-none mb-2">@categoriaItem</a>
+
+                            <div class="product-rating mb-2">
+                                @for (int j = 0; j < 5; j++)
+                                {
+                                    if (j < produto.Avaliacao)
+                                    {
+                                        <i class="fas fa-star text-warning"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="far fa-star text-muted"></i>
+                                    }
+                                }
+                            </div>
+
+                            <div class="product-price mb-2">
+                                <span class="price-original text-decoration-line-through">R$ @produto.Preco.ToString("F2")</span><br />
+                                <small class="installments">@produto.TextoParcelas</small><br />
+                                <strong class="price-pix">R$ @produto.PrecoPix.ToString("F2")</strong><br />
+                                <small class="price-pix-label">à vista no PIX</small>
+                            </div>
+
+    <a asp-controller="Produto" asp-action="Detalhes" asp-route-id="@produto.Id" class="btn-product-green mt-auto">VER PRODUTO</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <p class="text-center">Nenhum produto encontrado nesta categoria.</p>
+            </div>
+        }
+    </div>
+</div>

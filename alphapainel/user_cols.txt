@@ -1,0 +1,24 @@
+name                                                                                                                            
+--------------------------------------------------------------------------------------------------------------------------------
+Id                                                                                                                              
+Nome                                                                                                                            
+Endereco                                                                                                                        
+Cidade                                                                                                                          
+Estado                                                                                                                          
+Cep                                                                                                                             
+UserName                                                                                                                        
+NormalizedUserName                                                                                                              
+Email                                                                                                                           
+NormalizedEmail                                                                                                                 
+EmailConfirmed                                                                                                                  
+PasswordHash                                                                                                                    
+SecurityStamp                                                                                                                   
+ConcurrencyStamp                                                                                                                
+PhoneNumber                                                                                                                     
+PhoneNumberConfirmed                                                                                                            
+TwoFactorEnabled                                                                                                                
+LockoutEnd                                                                                                                      
+LockoutEnabled                                                                                                                  
+AccessFailedCount                                                                                                               
+
+(20 rows affected)

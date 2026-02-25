@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Remover Produto";
+    var id = ViewBag.Id as int? ?? 0;
+    var nome = ViewBag.Nome as string ?? "Produto";
+}
+<div class="container py-4">
+    <h2 class="mb-3">Remover Produto</h2>
+    <p class="text-muted">Você está prestes a remover: <strong>@nome</strong> (#@id).</p>
+
+    <div class="alert alert-warning">Atenção: esta ação removerá o item do catálogo fake.</div>
+
+    <form asp-action="RemoverConfirmado" method="post" asp-route-id="@id">
+        @Html.AntiForgeryToken()
+        <div class="card bg-dark border-secondary">
+            <div class="card-body">
+                <p>Confirme a exclusão do produto. Esta operação é permanente no protótipo.</p>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger">Remover</button>
+                    <a asp-action="Gerenciar" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

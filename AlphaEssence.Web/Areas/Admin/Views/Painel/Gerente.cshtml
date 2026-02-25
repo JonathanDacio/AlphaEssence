@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Painel do Gerente";
+}
+<div class="container py-4">
+    <h2 class="mb-3">Gestão de Loja</h2>
+    <p class="text-muted">Controle vendas, estoque e cadastros de produtos.</p>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Produtos</h5>
+                <p class="card-text">Cadastrar, editar e remover produtos.</p>
+                <a class="btn btn-primary" href="/painel/produtos">Abrir</a>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Gestão de Estoque</h5>
+                <p class="card-text">Visualize e ajuste a quantidade de produtos.</p>
+                <a asp-controller="Estoque" asp-action="Index" class="btn btn-outline-primary">Abrir</a>
+            </div></div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Cupons e promoções</h5>
+                <p class="card-text">Gerencie descontos e campanhas.</p>
+                <a class="btn btn-outline-primary" href="/painel/promocoes">Abrir</a>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Usuários</h5>
+                <p class="card-text">Listar clientes e gerentes (sem dados sensíveis).</p>
+                <a asp-area="" asp-controller="Usuario" asp-action="Contas" class="btn btn-primary">Ver usuários</a>
+            </div></div>
+        </div>
+        
+        <!-- SEÇÃO DE USUÁRIO (INCLUSA) -->
+        <div class="col-12 mt-4">
+            <h4 class="text-primary mb-3">Minha Conta</h4>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Meu perfil</h5>
+                <p class="card-text">Editar dados pessoais, senha e endereços.</p>
+                <a asp-area="" asp-controller="Usuario" asp-action="Perfil" class="btn btn-outline-primary">Editar perfil</a>
+            </div></div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Histórico de pedidos</h5>
+                <p class="card-text">Revise compras anteriores e notas.</p>
+                <a asp-area="" asp-controller="Usuario" asp-action="Historico" class="btn btn-outline-primary">Ver histórico</a>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-area="" asp-controller="Home" asp-action="Logout" class="btn btn-danger">Sair</a>
+    </div>
+</div>

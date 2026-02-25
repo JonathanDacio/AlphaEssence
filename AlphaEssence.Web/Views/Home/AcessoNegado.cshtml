@@ -1,0 +1,10 @@
+@{
+    ViewData["Title"] = "Acesso negado";
+}
+<div class="container py-5">
+    <div class="alert alert-danger">
+        Você não tem permissão para acessar esta página.
+    </div>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Voltar para a Home</a>
+    <a asp-controller="Home" asp-action="Login" class="btn btn-primary ms-2">Entrar com outra conta</a>
+}</div>
